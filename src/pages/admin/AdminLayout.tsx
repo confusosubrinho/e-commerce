@@ -523,7 +523,7 @@ export default function AdminLayout() {
     const root = document.documentElement;
     const previous = root.classList.contains('dark');
     root.classList.toggle('dark', isDark);
-    return () => root.classList.toggle('dark', previous);
+    return () => { root.classList.toggle('dark', previous); };
   }, [isDark]);
 
   const { data: setupData } = useQuery({

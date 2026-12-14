@@ -2,7 +2,8 @@ import { StoreLayout } from '@/components/store/StoreLayout';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { usePageContent } from '@/hooks/usePageContent';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Helmet } from 'react-helmet-async';
+import { PageSEO } from '@/components/seo/PageSEO';
+import { breadcrumbJsonLd, SITE_NAME } from '@/lib/seo';
 
 interface InstitutionalPageProps {
   slug: string;
@@ -17,14 +18,13 @@ function stripHtml(html: string, maxLen: number): string {
 export function InstitutionalPage({ slug, fallbackTitle }: InstitutionalPageProps) {
   const { data: page, isLoading } = usePageContent(slug);
   const title = page?.page_title || fallbackTitle || 'Página';
-  const description = page?.content ? stripHtml(page.content, 160) : undefined;
+  const description = page?.meta_description || (page?.content ? stripHtml(page.content, 160) : undefined);
 
   return (
     <StoreLayout>
-      <Helmet>
-        <title>{title} | Loja</title>
-        {description && <meta name="description" content={description} />}
-      </Helmet>
+      <PageSEO title={`${title} | ${SITE_NAME}`} description={description} path={`/${slug}`}
+        noindex={!isLoading && !page?.content}
+        jsonLd={breadcrumbJsonLd([{ name: 'Início', path: '/' }, { name: title, path: `/${slug}` }])} />
       <div className="container-custom py-12">
         <div className="max-w-3xl mx-auto">
           {isLoading ? (

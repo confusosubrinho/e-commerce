@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import ProductDetail from '@/pages/ProductDetail';
+import { HelmetProvider } from 'react-helmet-async';
 
 const { productHook } = vi.hoisted(() => ({ productHook: vi.fn() }));
 vi.mock('@/hooks/useShopifyProducts', () => ({
@@ -13,7 +14,7 @@ vi.mock('@/hooks/usePricingConfig', () => ({ usePricingConfig: () => ({ data: nu
 vi.mock('@/components/store/StoreLayout', () => ({ StoreLayout: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
 
 function renderProduct(path = '/produto/bota-teste', route = '/produto/:handle') {
-  return render(<MemoryRouter initialEntries={[path]}><Routes><Route path={route} element={<ProductDetail />} /></Routes></MemoryRouter>);
+  return render(<HelmetProvider><MemoryRouter initialEntries={[path]}><Routes><Route path={route} element={<ProductDetail />} /></Routes></MemoryRouter></HelmetProvider>);
 }
 
 beforeEach(() => {

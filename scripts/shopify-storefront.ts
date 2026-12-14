@@ -15,6 +15,7 @@ export async function storefront<T>(query: string, variables: Record<string, unk
         'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN,
       },
       body: JSON.stringify({ query, variables }),
+      signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) return null;
     const json = (await res.json()) as { data?: T };
@@ -36,10 +37,11 @@ export async function fetchAll<N>(query: string, key: 'products' | 'collections'
   for (let page = 0; page < maxPages; page++) {
     const data: Record<string, Connection<N>> | null = await storefront<Record<string, Connection<N>>>(query, { cursor });
     const conn: Connection<N> | undefined = data?.[key];
-    if (!conn) break;
+    if (!conn) throw new Error(`Shopify indisponível ao gerar ${key}. Build interrompido para não publicar um catálogo SEO incompleto.`);
     nodes.push(...conn.edges.map((e) => e.node));
-    if (!conn.pageInfo.hasNextPage) break;
+    if (!conn.pageInfo.hasNextPage) return nodes;
+    if (!conn.pageInfo.endCursor || conn.pageInfo.endCursor === cursor) throw new Error(`Cursor inválido em ${key}.`);
     cursor = conn.pageInfo.endCursor;
   }
-  return nodes;
+  throw new Error(`Limite de paginação atingido em ${key}; aumente maxPages antes de publicar.`);
 }

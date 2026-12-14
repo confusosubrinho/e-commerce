@@ -2,6 +2,8 @@ import { StoreLayout } from '@/components/store/StoreLayout';
 import { ContactForm } from '@/components/store/ContactForm';
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { useStoreContact, formatPhone, getWhatsAppNumber } from '@/hooks/useStoreContact';
+import { PageSEO } from '@/components/seo/PageSEO';
+import { SERVICE_PAGES, SITE_NAME, SITE_URL, breadcrumbJsonLd } from '@/lib/seo';
 
 export default function AtendimentoPage() {
   const { data: contact } = useStoreContact();
@@ -10,6 +12,11 @@ export default function AtendimentoPage() {
 
   return (
     <StoreLayout>
+      <PageSEO title={`Atendimento | ${SITE_NAME}`} description={SERVICE_PAGES.atendimento.description} path="/atendimento"
+        jsonLd={[
+          { '@context': 'https://schema.org', '@type': 'ContactPage', name: SERVICE_PAGES.atendimento.title, url: `${SITE_URL}/atendimento`, mainEntity: { '@id': `${SITE_URL}/#store` } },
+          breadcrumbJsonLd([{ name: 'Início', path: '/' }, { name: 'Atendimento', path: '/atendimento' }]),
+        ]} />
       <div className="container-custom py-12">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">

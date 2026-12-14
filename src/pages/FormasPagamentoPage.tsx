@@ -1,9 +1,13 @@
 import { StoreLayout } from '@/components/store/StoreLayout';
 import { CreditCard, QrCode, FileText, ShieldCheck } from 'lucide-react';
+import { PageSEO } from '@/components/seo/PageSEO';
+import { SERVICE_PAGES, SITE_NAME, breadcrumbJsonLd } from '@/lib/seo';
 
 export default function FormasPagamentoPage() {
   return (
     <StoreLayout>
+      <PageSEO title={`${SERVICE_PAGES['formas-pagamento'].title} | ${SITE_NAME}`} description={SERVICE_PAGES['formas-pagamento'].description} path="/formas-pagamento"
+        jsonLd={breadcrumbJsonLd([{ name: 'Início', path: '/' }, { name: 'Formas de Pagamento', path: '/formas-pagamento' }])} />
       <div className="container-custom py-12">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-3xl font-bold mb-2">Formas de Pagamento</h1>

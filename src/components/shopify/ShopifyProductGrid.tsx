@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 interface Props {
   products: ShopifyProduct[];
   title?: string;
+  titleAs?: 'h1' | 'h2';
   subtitle?: string;
   isLoading?: boolean;
   emptyTitle?: string;
@@ -27,6 +28,7 @@ interface Props {
 export function ShopifyProductGrid({
   products,
   title,
+  titleAs: Title = 'h2',
   subtitle,
   isLoading,
   emptyTitle = 'Nenhum produto cadastrado ainda',
@@ -83,7 +85,7 @@ export function ShopifyProductGrid({
     <section className="container-custom py-8 md:py-12">
       {(title || subtitle) && (
         <div className="mb-6 md:mb-8 text-center">
-          {title && <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{title}</h2>}
+          {title && <Title className="text-2xl md:text-3xl font-bold tracking-tight">{title}</Title>}
           {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
         </div>
       )}

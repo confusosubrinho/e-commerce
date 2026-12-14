@@ -9,6 +9,7 @@ import { useHomeSections } from '@/hooks/useHomeSections';
 import { useHomePageSections } from '@/hooks/useHomePageSections';
 import { PageSEO } from '@/components/seo/PageSEO';
 import { useStoreSettingsPublic } from '@/hooks/useStoreContact';
+import { HOME_DESCRIPTION } from '@/lib/seo';
 
 const HighlightBanners = lazy(() =>
   import('@/components/store/HighlightBanners').then((m) => ({ default: m.HighlightBanners }))
@@ -92,7 +93,7 @@ const Index = () => {
   const storeName = settings?.store_name || 'Vanessa Lima Shoes';
   const seoTitle = `${storeName} | Calçados Femininos Exclusivos`;
   const seoDescription =
-    'Calçados femininos exclusivos para valorizar seu estilo. Conheça nossas botas, tênis, mocassins, sandálias e muito mais. Frete grátis a partir de R$ 399.';
+    HOME_DESCRIPTION;
 
   return (
     <StoreLayout>
@@ -114,7 +115,7 @@ const Index = () => {
       />
 
       <h1 className="sr-only">
-        {storeName} — Calçados Femininos em Couro Legítimo
+        {storeName} — Calçados Femininos
       </h1>
 
       {isLoading ? (

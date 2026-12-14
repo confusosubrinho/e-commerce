@@ -61,11 +61,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://vanessalimashoes.com.br/blog</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://vanessalimashoes.com.br/categoria/botas</loc>
     <lastmod>2026-09-08T18:18:19.000Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -79,7 +74,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/categoria/scarpin</loc>
-    <lastmod>2026-10-03T13:05:29.000Z</lastmod>
+    <lastmod>2026-11-05T12:10:05.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -91,25 +86,25 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/categoria/sandalia-de-salto</loc>
-    <lastmod>2026-09-29T21:11:49.000Z</lastmod>
+    <lastmod>2026-10-24T14:33:49.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/categoria/mule</loc>
-    <lastmod>2026-09-28T14:00:05.000Z</lastmod>
+    <lastmod>2026-10-18T14:23:23.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/categoria/sapatilha</loc>
-    <lastmod>2026-09-29T22:36:09.000Z</lastmod>
+    <lastmod>2026-11-06T15:44:49.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/categoria/rasteiras</loc>
-    <lastmod>2026-09-29T21:30:18.000Z</lastmod>
+    <lastmod>2026-10-24T20:52:20.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -121,7 +116,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/categoria/papete</loc>
-    <lastmod>2026-09-29T20:31:26.000Z</lastmod>
+    <lastmod>2026-12-05T12:12:18.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -133,7 +128,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-napa-cafe-cano-slouchy-salto-geometrico-z6871-30222</loc>
-    <lastmod>2026-09-08T18:18:20.000Z</lastmod>
+    <lastmod>2026-10-22T01:52:58.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -142,8 +137,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/bota-cano-medio-biker-s939-635088</loc>
+    <lastmod>2026-10-22T01:52:59.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/DCA979B7-C8B7-4984-AB79-0B571FB5CA1B.png?v=1780943989</image:loc>
+      <image:title>Bota Biker</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-ankle-capa-z5506-29902</loc>
-    <lastmod>2026-09-10T16:43:06.000Z</lastmod>
+    <lastmod>2026-10-22T01:52:59.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -152,8 +157,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/bota-salto-bloco-cano-longo-strech-z6841-29976</loc>
+    <lastmod>2026-10-22T01:52:59.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/C3C38FB9-51D5-4A29-8AA1-586F5D1F6227.png?v=1781130277</image:loc>
+      <image:title>Bota Cano Longo Stretch</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-texana-star-s772-635107</loc>
-    <lastmod>2026-09-24T13:02:59.000Z</lastmod>
+    <lastmod>2026-10-22T01:52:59.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -163,7 +178,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-montaria-croco-s671-634966</loc>
-    <lastmod>2026-09-08T18:18:20.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -173,7 +188,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sapatilha-couro-rendada</loc>
-    <lastmod>2026-09-29T21:21:01.000Z</lastmod>
+    <lastmod>2026-12-11T20:09:51.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -183,7 +198,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bolsa-em-couro-aplicacao-ilhos</loc>
-    <lastmod>2026-09-08T18:18:21.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -193,7 +208,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bolsa-pequena-em-couro-detalhe-perola</loc>
-    <lastmod>2026-09-08T18:18:21.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -202,8 +217,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/bolsa-baguette-em-couro</loc>
+    <lastmod>2026-10-22T01:53:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/707A7518-F031-494B-B9A5-75EC4CDEE57D.jpg?v=1780580036</image:loc>
+      <image:title>Bolsa baguete croco em couro</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/bolsa-em-couro-aplicacao-perolas</loc>
-    <lastmod>2026-09-08T18:18:21.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -213,7 +238,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-ugg-laco-224-1800</loc>
-    <lastmod>2026-09-08T18:18:21.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -223,7 +248,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-texana-2-em-1-s772-635055</loc>
-    <lastmod>2026-09-08T18:18:21.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -233,7 +258,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-slouch-wedge-z6812-29953</loc>
-    <lastmod>2026-09-08T18:18:21.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -243,7 +268,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-texana-cano-baixo-9132468</loc>
-    <lastmod>2026-09-08T18:18:22.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:02.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -253,7 +278,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-pampa-recortes-9134199</loc>
-    <lastmod>2026-09-08T18:18:22.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:02.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -263,7 +288,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-texana-z6082-29836</loc>
-    <lastmod>2026-09-11T19:00:47.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:02.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -272,8 +297,28 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/mocassim-verniz-croco-detalhe-laco-5506-55099</loc>
+    <lastmod>2026-10-22T01:53:02.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/89B0087D-2342-4470-9059-AE9045BD866B.png?v=1780944301</image:loc>
+      <image:title>Mocassim Amelie</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/bota-chelsea-pampa-salto-bloco-134196</loc>
+    <lastmod>2026-10-22T01:53:03.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/8AEE78A3-EBC5-49CB-93A6-2DC677B20810.png?v=1780945725</image:loc>
+      <image:title>Bota Capri</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-capa-detalhe-fivelas-9134197</loc>
-    <lastmod>2026-09-08T18:18:22.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:03.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -283,7 +328,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-ugg-5537-55129</loc>
-    <lastmod>2026-09-08T18:18:22.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:03.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -293,7 +338,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-camurca-pele-mod-03-134201</loc>
-    <lastmod>2026-09-08T18:18:22.000Z</lastmod>
+    <lastmod>2026-10-24T14:58:56.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -303,7 +348,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-texana-camurcao-ambar-mod-03-132471</loc>
-    <lastmod>2026-09-24T12:28:13.000Z</lastmod>
+    <lastmod>2026-11-13T12:34:20.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -313,7 +358,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-couro-salto-fino-bico-fino-alongado-21587030-c</loc>
-    <lastmod>2026-09-21T12:29:32.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:04.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -323,7 +368,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-country-cano-baixo-machiato-bordada-s772-634962</loc>
-    <lastmod>2026-10-03T12:09:49.000Z</lastmod>
+    <lastmod>2026-11-11T15:52:26.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -333,7 +378,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-over-knee-salto-baixo-madrid-s671-634677</loc>
-    <lastmod>2026-09-15T21:20:03.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:04.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -342,8 +387,28 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/coturno-basico-coracao-s161-134020</loc>
+    <lastmod>2026-10-22T01:53:05.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/2c94d5f8c952d688607a4bb0b21c4540_7dd92c91-c997-45ec-b52b-a8a3cfbc7075.png?v=1780693655</image:loc>
+      <image:title>Coturno Valentine</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/bota-cano-longo-salto-baixo-gucci-s671-635065</loc>
+    <lastmod>2026-10-22T01:53:05.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/f188691c9a96273cf9532c1936d86451.png?v=1780694120</image:loc>
+      <image:title>Bota Windsor</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-salto-wedge-cano-longo-slouchy-z6832-30059</loc>
-    <lastmod>2026-09-10T19:04:09.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:05.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -352,8 +417,28 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/bota-2-em-1-napa-intense-z5506-29901</loc>
+    <lastmod>2026-10-22T01:53:05.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/DA9746AD-E328-4B3C-AB1C-BF38648BBCD8.png?v=1780944551</image:loc>
+      <image:title>Bota Capa 2 em 1</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/bota-cano-longo-napa-madrid-139-1777</loc>
+    <lastmod>2026-10-22T01:53:06.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/37d5dc1e-93c5-48c3-8611-5d4c1ea9198e.png?v=1780865730</image:loc>
+      <image:title>Bota Cano Capa Verona</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-slouchy-napa-outrora-caramelo-217-1753</loc>
-    <lastmod>2026-09-22T18:25:27.000Z</lastmod>
+    <lastmod>2026-10-23T19:50:15.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -363,7 +448,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-cano-longo-cow-z5506-28428</loc>
-    <lastmod>2026-09-15T21:19:37.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:06.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -372,8 +457,28 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/bota-capa-napa-rocha-223-1844</loc>
+    <lastmod>2026-10-22T01:53:06.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/4bb2245feaba90d62705b36d985b06f9.jpg?v=1780866982</image:loc>
+      <image:title>Bota Capa Soho</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/bota-slouchy-caramelo-150-1811</loc>
+    <lastmod>2026-10-22T01:53:07.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/c241aeeaf2a20cb2035ab194c1540a7a_b35cdf48-9a88-4418-a934-ae20286e2a4c.png?v=1780866989</image:loc>
+      <image:title>Bota Slouchy Georgia</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/open-mule-couro-salto-taca-c932-635040</loc>
-    <lastmod>2026-09-08T18:18:24.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:07.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -383,7 +488,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/open-mule-com-salto-onca-s852-634819</loc>
-    <lastmod>2026-09-08T18:18:25.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:07.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -393,7 +498,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/scarpin-salto-wedge-detalhe-tornozelo-z6845-30071</loc>
-    <lastmod>2026-10-03T15:19:20.000Z</lastmod>
+    <lastmod>2026-11-28T14:54:57.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -402,8 +507,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/slingback-bico-fino-nobuck-detalhe-fivela-z6433-30324</loc>
+    <lastmod>2026-10-22T01:53:08.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/948D8D93-2CF5-48EA-808D-3E4D1EEDB8A6.png?v=1780943907</image:loc>
+      <image:title>Slingback em Nobuck</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-croco-salto-geometrico-z6869-30210</loc>
-    <lastmod>2026-09-08T18:18:25.000Z</lastmod>
+    <lastmod>2026-11-11T14:05:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -412,8 +527,38 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/slingback-bico-fino-com-aplicacoes-tira-s679-634482</loc>
+    <lastmod>2026-10-22T01:53:08.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/IMG-6344.png?v=1781724950</image:loc>
+      <image:title>Slingback com Aplicação Orgânica</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/oxford-preto-piramide-s741-634374</loc>
+    <lastmod>2026-10-22T01:53:08.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/4fc79bed946328b3c515741903db27af_21e603af-2cba-4abe-99d7-971f9f355ae9.jpg?v=1780871302</image:loc>
+      <image:title>Oxford Piramide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/bota-knit-cano-curto-150-1473</loc>
+    <lastmod>2026-10-22T01:53:09.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/2d49bf786ff2d4129ae89f42bfb45b23_33736a49-a943-417b-9d62-7421f8d6dfea.png?v=1780871841</image:loc>
+      <image:title>Bota Monique Cano Curto</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/bota-ugg-cano-com-pelucia-5537-55137</loc>
-    <lastmod>2026-09-08T18:18:25.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:09.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -422,8 +567,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/slingback-bico-fino-salto-madeira-1987865</loc>
+    <lastmod>2026-10-22T01:53:09.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/6d60ff2e479a9b2ae94e76ff4fad6e95_f12e92d2-d773-4979-8cbf-c6b33ee0b297.png?v=1781725446</image:loc>
+      <image:title>Slingback Sophie</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-bico-fino-salto-wedge-rocha-225-1830</loc>
-    <lastmod>2026-09-08T18:18:26.000Z</lastmod>
+    <lastmod>2026-11-28T14:59:05.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -433,7 +588,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/oxford-caramelo-c-pelos-s655-634542</loc>
-    <lastmod>2026-09-08T18:18:26.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:10.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -443,7 +598,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/scarpin-salto-wedge-5528-55091</loc>
-    <lastmod>2026-10-03T15:19:18.000Z</lastmod>
+    <lastmod>2026-11-23T19:58:15.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -453,7 +608,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-bico-fino-salto-valentino-27947</loc>
-    <lastmod>2026-09-08T18:18:26.000Z</lastmod>
+    <lastmod>2026-11-28T15:56:36.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -462,8 +617,28 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/cinto-faixa-em-couro-legitimo-marrom</loc>
+    <lastmod>2026-10-22T01:53:10.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/IMG-6370.png?v=1781739965</image:loc>
+      <image:title>Cinto Faixa em Couro Legítimo Marrom</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/cinto-em-couro-legitimo-preto</loc>
+    <lastmod>2026-10-22T01:53:10.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/IMG-6372.png?v=1781741277</image:loc>
+      <image:title>Cinto em Couro Legítimo Preto</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/cinto-em-couro-legitimo-preto-texturizado</loc>
-    <lastmod>2026-09-08T18:18:27.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:11.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -473,17 +648,17 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/anabela-capry-amarracao-s830-634817</loc>
-    <lastmod>2026-09-08T18:18:27.000Z</lastmod>
+    <lastmod>2026-11-17T16:54:15.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/68bca0ca85a79b29f12491afb2e57088_3b701cd1-716e-4db5-83b2-be6d73ade13a.jpg?v=1782167990</image:loc>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/5665080D-578A-4BB7-841B-EE6FB72235A5.png?v=1792112826</image:loc>
       <image:title>Anabela Capry</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/flatform-madrid-s706-635020</loc>
-    <lastmod>2026-09-30T14:26:25.000Z</lastmod>
+    <lastmod>2026-11-12T14:35:45.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -493,7 +668,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/mule-camille-peluciada-136-0793-2</loc>
-    <lastmod>2026-09-08T18:18:27.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:11.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -503,7 +678,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/tenis-hailey-solado-tratorado-137-0796-2</loc>
-    <lastmod>2026-09-08T18:18:27.000Z</lastmod>
+    <lastmod>2026-11-28T14:33:55.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -513,7 +688,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/papete-acolchoada-madrid</loc>
-    <lastmod>2026-09-08T18:18:27.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:12.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -522,8 +697,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-rasteira-stellare-1937897</loc>
+    <lastmod>2026-12-04T16:33:46.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/0351490ec304b1816c4e02a5525e755e_496f1fc4-1479-429d-9420-7a8ea24fd8c2.png?v=1792874922</image:loc>
+      <image:title>Sandália rasteira Stellare</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/tenis-elastico-029-0852-2</loc>
-    <lastmod>2026-09-24T18:31:23.000Z</lastmod>
+    <lastmod>2026-11-28T12:04:51.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -533,7 +718,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/tenis-cadarco-quadriculado-029-0821-3</loc>
-    <lastmod>2026-09-08T18:18:28.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:12.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -543,7 +728,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/tenis-kira-velcro-005-0023-16</loc>
-    <lastmod>2026-09-30T13:00:25.000Z</lastmod>
+    <lastmod>2026-11-19T20:52:38.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -553,7 +738,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-basica-tiras-9130908</loc>
-    <lastmod>2026-09-08T18:18:28.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:13.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -563,7 +748,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-chroma-champagne-com-aplicacoes-9131385</loc>
-    <lastmod>2026-09-08T18:18:28.000Z</lastmod>
+    <lastmod>2026-11-11T18:22:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -573,7 +758,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-tira-unica-pedraria-2094-6837</loc>
-    <lastmod>2026-09-08T18:18:28.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:13.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -583,7 +768,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-de-dedo-naturales-bistro-star-9128973</loc>
-    <lastmod>2026-09-08T18:18:28.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:14.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -593,7 +778,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-chroma-soft-prata-tira-trancada-9125631</loc>
-    <lastmod>2026-09-08T18:18:29.000Z</lastmod>
+    <lastmod>2026-11-11T19:09:27.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -603,7 +788,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-rasteira-napa-madrid-rocha-s879-634925</loc>
-    <lastmod>2026-09-08T18:18:29.000Z</lastmod>
+    <lastmod>2026-11-28T14:28:36.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -613,17 +798,17 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-rasteira-tiras-com-aplicacao-s739-634924</loc>
-    <lastmod>2026-09-08T18:18:29.000Z</lastmod>
+    <lastmod>2026-10-25T02:53:20.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/6abd0c71a554fd0bbed55bd9c02cb6a7_61436054-b139-428e-b916-e8a6b086fb75.jpg?v=1784992209</image:loc>
-      <image:title>Rasteira Mika</image:title>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/674893b65b2931755f0c3fe48eaa9555.png?v=1792854269</image:loc>
+      <image:title>Rasteira Luna Com Aplicações</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/papete-flores-pampelone-s682-634656</loc>
-    <lastmod>2026-09-08T18:18:29.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:14.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -633,7 +818,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/papete-naturales-3804-11530</loc>
-    <lastmod>2026-09-08T18:18:29.000Z</lastmod>
+    <lastmod>2026-11-05T18:21:15.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -643,7 +828,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sapatilha-de-tela-detalhes-organicos-s723-634426ef</loc>
-    <lastmod>2026-09-30T18:09:34.000Z</lastmod>
+    <lastmod>2026-11-25T20:02:47.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -653,7 +838,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sapatilha-napa-aplicacoes-grafite-s674-635257</loc>
-    <lastmod>2026-09-25T19:08:12.000Z</lastmod>
+    <lastmod>2026-11-28T14:43:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -663,7 +848,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-bico-fino-detalhe-fivela-s679-635318</loc>
-    <lastmod>2026-09-25T18:31:39.000Z</lastmod>
+    <lastmod>2026-11-27T21:06:10.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -673,7 +858,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sapatilha-nobuck-panna-tira-com-fivela-s674-635258</loc>
-    <lastmod>2026-09-29T20:08:59.000Z</lastmod>
+    <lastmod>2026-11-28T14:58:35.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -683,7 +868,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/scarpin-snake-salto-bloco-3113661</loc>
-    <lastmod>2026-10-01T14:54:01.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:16.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -693,7 +878,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-snake-com-biqueira-dourada-2933390</loc>
-    <lastmod>2026-09-08T18:18:30.000Z</lastmod>
+    <lastmod>2026-10-24T14:52:35.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -703,17 +888,17 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/scarpin-verniz-croco-com-recortes-salto-dourado-3113645</loc>
-    <lastmod>2026-10-03T15:19:33.000Z</lastmod>
+    <lastmod>2026-12-12T16:53:16.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/d455b00f3f972378c3375932a5d7fb34.png?v=1786392835</image:loc>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/136e58ffa3d64376e7184d673f999269.png?v=1786392835</image:loc>
       <image:title>Scarpin Celina</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/tenis-knit-detalhes-verde-lima-297-2104</loc>
-    <lastmod>2026-09-16T12:09:07.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:16.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -723,7 +908,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/tenis-couro-camurca-marfim-297-233</loc>
-    <lastmod>2026-09-16T12:28:10.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:17.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -733,7 +918,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/mocassim-couro-veneto-73-1932c</loc>
-    <lastmod>2026-09-28T21:25:52.000Z</lastmod>
+    <lastmod>2026-12-11T20:36:36.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -743,7 +928,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-bico-fino-salto-detalhe-tornozelo-29877</loc>
-    <lastmod>2026-09-08T18:18:31.000Z</lastmod>
+    <lastmod>2026-11-30T14:43:07.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -753,7 +938,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-couro-salto-resinado-2107-4822</loc>
-    <lastmod>2026-09-08T18:18:31.000Z</lastmod>
+    <lastmod>2026-12-11T22:56:06.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -763,7 +948,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/open-mule-salto-fino-marsala-146880-3571</loc>
-    <lastmod>2026-09-08T18:18:31.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:18.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -773,7 +958,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-de-salto-peep-toe-malbec-880-3644</loc>
-    <lastmod>2026-09-08T18:18:31.000Z</lastmod>
+    <lastmod>2026-11-30T14:45:06.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -783,7 +968,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-anabela-marrom-z6597-28842</loc>
-    <lastmod>2026-09-08T18:18:31.000Z</lastmod>
+    <lastmod>2026-11-25T20:51:10.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -793,7 +978,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/oxford-flower-s655-634599</loc>
-    <lastmod>2026-09-08T18:18:31.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:19.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -803,7 +988,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/papete-tela-dalia-s682-634661</loc>
-    <lastmod>2026-09-08T18:18:31.000Z</lastmod>
+    <lastmod>2026-11-26T16:53:26.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -813,7 +998,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-de-salto-fino-bico-quadrado-verniz-malbec-881-3569v</loc>
-    <lastmod>2026-09-08T18:18:32.000Z</lastmod>
+    <lastmod>2026-11-12T13:36:26.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -823,7 +1008,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-de-salto-fino-duas-tiras-caramelo-880-3642</loc>
-    <lastmod>2026-09-13T16:41:14.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:19.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -832,8 +1017,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-rasteira-boho-s262-634895</loc>
+    <lastmod>2026-10-22T01:53:20.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/8119e17908c465d2405e624b761f3a1b.png?v=1786576830</image:loc>
+      <image:title>Sandália Maya</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-s-salto-bico-fino-detalhe-fivela-z6092-28708</loc>
-    <lastmod>2026-09-29T20:49:22.000Z</lastmod>
+    <lastmod>2026-11-27T18:44:16.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -843,7 +1038,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-salto-dourado-bico-quadrado-bananas-2773638</loc>
-    <lastmod>2026-10-03T15:40:44.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:20.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -853,7 +1048,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/tamanco-laco-couro-20336184-c</loc>
-    <lastmod>2026-10-02T18:00:56.000Z</lastmod>
+    <lastmod>2026-12-07T12:11:36.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -863,7 +1058,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/tamanco-tira-thong-5041-60073</loc>
-    <lastmod>2026-09-08T18:18:32.000Z</lastmod>
+    <lastmod>2026-12-12T14:58:25.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -873,7 +1068,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/anabela-corda-292-2089</loc>
-    <lastmod>2026-09-30T14:26:26.000Z</lastmod>
+    <lastmod>2026-11-25T19:14:46.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -883,7 +1078,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/tamanco-couro-croco-salto-dourado-bico-folha-2179-6166-c</loc>
-    <lastmod>2026-09-14T04:38:18.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:21.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -893,7 +1088,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/papete-tiras-aplicacoes-coloridas-5900-1972</loc>
-    <lastmod>2026-09-14T05:03:41.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:21.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -902,8 +1097,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-salto-bloco-lenco-4655-0t-12733</loc>
+    <lastmod>2026-10-22T01:53:22.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/c553a2b7632ab7f0b4d5a13db20e530b_ce53b753-94f4-4444-a78b-ae91e5233f31.png?v=1789345373</image:loc>
+      <image:title>Sandália com Lenço Removível</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-bico-fino-bicolor-186-0011</loc>
-    <lastmod>2026-09-21T18:44:12.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:22.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -913,7 +1118,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/scarpin-salto-wedge</loc>
-    <lastmod>2026-10-03T15:19:33.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:22.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -923,7 +1128,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/flatform-croche-156-0868-2</loc>
-    <lastmod>2026-10-03T15:43:58.000Z</lastmod>
+    <lastmod>2026-12-14T17:04:47.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -933,7 +1138,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/tamanco-salto-baixo-laco-s1011-635351</loc>
-    <lastmod>2026-10-02T18:00:53.000Z</lastmod>
+    <lastmod>2026-12-11T22:29:15.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -943,7 +1148,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/papete-santorini-palmilha-encapada-s978-635241</loc>
-    <lastmod>2026-09-29T02:01:10.000Z</lastmod>
+    <lastmod>2026-12-12T15:36:47.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -953,7 +1158,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/anabela-trancada-detalhe-dourado-307-2092</loc>
-    <lastmod>2026-09-29T02:47:27.000Z</lastmod>
+    <lastmod>2026-12-01T16:48:31.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -963,7 +1168,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/papete-chroma-butterfly-3801-12661</loc>
-    <lastmod>2026-10-02T20:11:16.000Z</lastmod>
+    <lastmod>2026-12-14T16:02:11.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -973,7 +1178,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-salto-bloco-butterfly-3050-t-1247</loc>
-    <lastmod>2026-09-30T09:01:58.000Z</lastmod>
+    <lastmod>2026-12-12T15:10:21.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -983,7 +1188,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sandalia-rasteira-bico-folha-buttlerfly-4350-t-12619</loc>
-    <lastmod>2026-09-30T09:23:06.000Z</lastmod>
+    <lastmod>2026-10-22T01:53:24.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -993,7 +1198,7 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/sapatilha-tela-bordada-flores-s826-635484</loc>
-    <lastmod>2026-10-03T16:00:19.000Z</lastmod>
+    <lastmod>2026-12-11T23:31:46.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -1003,12 +1208,172 @@
   </url>
   <url>
     <loc>https://vanessalimashoes.com.br/produto/slingback-bico-fino-salto-bloco-recortes-com-pedras-1988134</loc>
-    <lastmod>2026-10-03T12:14:07.000Z</lastmod>
+    <lastmod>2026-12-11T20:16:32.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/9E18AF1A-4649-4005-AA99-EC2F13D49B02.png?v=1790725694</image:loc>
       <image:title>Slingback Lume</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-salto-bloco-metalizada-tiras-com-brilhos-1078092</loc>
+    <lastmod>2026-10-22T01:53:25.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/5a7d4bec5c94de7a3957ee456a3efba8_39a93585-f87a-4b0e-ab59-3d69b1f9044d.png?v=1792328217</image:loc>
+      <image:title>Sandália Cristal Salto Bloco</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-bico-folha-titanio-tiras-com-brilhos-1198137</loc>
+    <lastmod>2026-12-14T12:44:05.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/d07a9d9f07ee2714c03edabe8c6262e3_44b80c84-c68b-4cdf-8066-1bc2274c8bb9.png?v=1792330348</image:loc>
+      <image:title>Sandália Lumina Bico Folha</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/papete-palmilha-estofada-aplicacoes-de-esferas-s780-635445</loc>
+    <lastmod>2026-10-22T01:53:25.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/4c446b9aa1bb29ba84c09255a1adf861_9226810a-f7d5-4e5d-bc5b-324c45d964ab.png?v=1792330856</image:loc>
+      <image:title>Papete Gaia Palmilha Estofada</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-amarracao-dourada-z7041-31288</loc>
+    <lastmod>2026-10-22T01:53:25.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/0e64d1f901cac3386ce1ad61ad9d4916.png?v=1792331563</image:loc>
+      <image:title>Sandália Dourada de Amarração com Esferas</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/papete-tira-almofadada-s977-635240</loc>
+    <lastmod>2026-12-08T18:38:59.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/82b1a6d1e1e2ed9c3fbeb2f7d3230ce7_aba5cd1a-4996-41ee-9261-dfe60efb4978.png?v=1792332078</image:loc>
+      <image:title>Papete Anatômica com Tiras Acolchoadas</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/tamanco-salto-bloco-croco-5003-60066</loc>
+    <lastmod>2026-11-16T12:23:57.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/d7be9ec7e12df72223a4b3c1d08137c9_4ad58697-209f-4bab-8b04-70b139099025.png?v=1792332705</image:loc>
+      <image:title>Tamanco Snake Salto Alto</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-tira-acolchoada-z6915-30678</loc>
+    <lastmod>2026-12-11T21:30:21.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/cf2fcf97ab2c164fc10ac5d1fa622c01_0d27a79a-ca4c-4bff-a1d6-90ff6b3fe237.png?v=1792333865</image:loc>
+      <image:title>Rasteira Soft</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-basica-detalhe-metal-a2215-3075305</loc>
+    <lastmod>2026-12-11T19:05:37.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/705aa5725718bfe2de064396bb90c314.png?v=1792334266</image:loc>
+      <image:title>Sandália Rasteira Nude com Metal Dourado</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/papete-tiras-trancadas-aplicacao-de-pedras-1358132</loc>
+    <lastmod>2026-12-12T00:17:06.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/7cd1225454669961299047e173f0be5d_87717383-62fa-4893-8e21-5161105560d7.png?v=1792371470</image:loc>
+      <image:title>Sandália Soft Tiras Entrelaçadas</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/papete-solado-p-u-tiras-brilhos-z6316-30755</loc>
+    <lastmod>2026-10-22T01:53:27.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/aec3e2141598a2fe2fd7214a1abf8a38_b299a5e3-d618-48ff-93b5-0fb9e294d0ae.png?v=1792372173</image:loc>
+      <image:title>Papete Anatômica com Aplicações</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-basica-couro-salto-bloco-alto-116-1657b</loc>
+    <lastmod>2026-11-26T20:59:31.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/26d0959506ff998c67699aa1e6f5303e_33e2342e-1d6f-4b41-8160-26d4eb3c0eb1.png?v=1792372740</image:loc>
+      <image:title>Sandália Gisele em Couro</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-rasteira-tiras-trancadas-03-140167</loc>
+    <lastmod>2026-10-25T02:11:42.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/81e4c8df71d9ed917593653a5a00c004_5df6d545-425c-4cf7-8768-95fb2252da99.png?v=1792851098</image:loc>
+      <image:title>Sandália com Tiras Finas</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-salto-bloco-baixo-tiras-03-137587</loc>
+    <lastmod>2026-10-25T02:32:12.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/acb24482d23fb9c3cfce55d16a5c0fc9_5d4185a5-2f54-4dbb-905b-749d39622a51.png?v=1792852326</image:loc>
+      <image:title>Sandália Salto Bloco Sobreposto</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sandalia-naturalis-bistro-enfeite-9127951</loc>
+    <lastmod>2026-10-25T03:11:36.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/804eac6ad3590c8bbd69187b50e947df_4a7c4f3f-d981-4b8d-9bae-c65e74ae9c39.png?v=1792854692</image:loc>
+      <image:title>Rasteira Aurora com Esferas Douradas</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sapatilha-tela-onca-detalhes-organicos-s723-634426</loc>
+    <lastmod>2026-12-11T20:12:06.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/4216817ca9e68747d99c24b0c618fbdb_09a0d310-2d39-4123-be56-296628240de7.jpg?v=1793910344</image:loc>
+      <image:title>Sapatilha de tela em onça</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vanessalimashoes.com.br/produto/sapatilha-tela-detalhe-corrente-s723-634521</loc>
+    <lastmod>2026-12-14T17:50:51.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0751/9489/2333/files/8a9d2904d643cf3ade703e42d20098bf_cc02c7aa-60eb-4d84-92e9-5c6931d4d8b2.png?v=1793979781</image:loc>
+      <image:title>Sapatilha de tela com corrente</image:title>
     </image:image>
   </url>
 </urlset>

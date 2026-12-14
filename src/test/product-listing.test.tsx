@@ -28,6 +28,11 @@ function setup() {
 }
 
 describe('navegação para promoções', () => {
+  it('mostra novidades sem exigir tags opcionais no catálogo', () => {
+    render(<MemoryRouter initialEntries={['/novidades']}><Routes><Route path="*" element={<ProductListingPage />} /></Routes></MemoryRouter>);
+    expect(productsHook).toHaveBeenCalledWith(expect.objectContaining({ query: undefined, sortKey: 'CREATED_AT', reverse: true }));
+    expect(screen.getByText('Bota em oferta')).toBeInTheDocument();
+  });
   it('reinicia filtros da rota anterior e exibe produtos com desconto', () => {
     setup();
     fireEvent.click(screen.getByRole('button', { name: 'Até 100' }));

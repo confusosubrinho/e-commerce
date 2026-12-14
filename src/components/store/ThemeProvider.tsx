@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useSiteTheme } from '@/hooks/useSiteTheme';
 import { useStoreSettingsPublic } from '@/hooks/useStoreContact';
+import { resolveFavicon } from '@/lib/favicon';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useSiteTheme();
@@ -8,19 +9,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const raw = storePublic as { favicon_url?: string; updated_at?: string } | null;
-    const url = raw?.favicon_url;
-    if (!url) return;
-    // Cache-bust: append updated_at so browser never serves stale favicon
-    const bust = raw?.updated_at ? `?v=${encodeURIComponent(raw.updated_at)}` : `?v=${Date.now()}`;
-    const fullUrl = `${url}${bust}`;
+    const fullUrl = resolveFavicon(raw?.favicon_url, raw?.updated_at);
     let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     if (!link) {
       link = document.createElement('link');
       link.rel = 'icon';
       document.head.appendChild(link);
     }
-    link.type = url.toLowerCase().endsWith('.ico') ? 'image/x-icon' : 'image/png';
+    const iconPath = fullUrl.split('?')[0].toLowerCase();
+    link.type = iconPath.endsWith('.ico') ? 'image/x-icon' : iconPath.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
     link.href = fullUrl;
+    const touchIcon = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+    if (touchIcon) touchIcon.href = fullUrl;
   }, [storePublic]);
 
   return <>{children}</>;

@@ -8,6 +8,7 @@ import { useShopifyProducts } from '@/hooks/useShopifyProducts';
 import { useShopifyCollection } from '@/hooks/useShopifyCollections';
 import { PageSEO } from '@/components/seo/PageSEO';
 import type { ShopifyProduct } from '@/lib/shopify/types';
+import { breadcrumbJsonLd } from '@/lib/seo';
 
 const SIZE_OPTION_NAMES = ['tamanho', 'size', 'numeração', 'numeracao'];
 const COLOR_OPTION_NAMES = ['cor', 'color', 'colour'];
@@ -118,6 +119,7 @@ const ProductListingContent = () => {
 
   const isCategoryRoute = path.startsWith('/categoria/') && !!params.slug;
   const isPromoRoute = path.startsWith('/promocoes');
+  const isNewRoute = path.startsWith('/novidades');
 
   const collectionQuery = useShopifyCollection(
     isCategoryRoute ? params.slug : undefined,
@@ -135,8 +137,9 @@ const ProductListingContent = () => {
     query = undefined;
     title = 'Promoções';
     subtitle = 'Todos os produtos com desconto, do maior para o menor';
-  } else if (path.startsWith('/novidades')) {
-    query = 'tag:novidade OR tag:new';
+  } else if (isNewRoute) {
+    // New arrivals depend on publication order, not optional Shopify tags.
+    query = undefined;
     title = 'Novidades';
     subtitle = 'Acabou de chegar';
   } else if (path.startsWith('/mais-vendidos')) {
@@ -159,6 +162,8 @@ const ProductListingContent = () => {
     first: params.size || isPromoRoute ? 100 : 48,
     query: isCategoryRoute && shouldLoadFallback ? `tag:${params.slug} OR product_type:${params.slug}` : query,
     enabled: shouldLoadFallback,
+    sortKey: isNewRoute ? 'CREATED_AT' : 'BEST_SELLING',
+    reverse: isNewRoute,
   });
   const { data: fallbackProducts, isLoading: loadingFallback } = productsQuery;
 
@@ -235,7 +240,8 @@ const ProductListingContent = () => {
       <PageSEO
         title={`${pageTitle} | Vanessa Lima Shoes`}
         description={pageSubtitle || `Confira ${pageTitle.toLowerCase()} na Vanessa Lima Shoes.`}
-        noindex={!!searchParams.get('q') || searchParams.toString().length > 0}
+        noindex={!!searchParams.get('q') || searchParams.toString().length > 0 || (isCategoryRoute && !loadingCollection && !collection)}
+        jsonLd={breadcrumbJsonLd([{ name: 'Início', path: '/' }, { name: pageTitle, path }])}
       />
       {loadFailed ? <div className="container-custom py-12 text-center" role="alert">
         <h1 className="text-2xl font-bold mb-3">{pageTitle}</h1>
@@ -243,6 +249,7 @@ const ProductListingContent = () => {
         <Button onClick={() => productsQuery.refetch()} disabled={productsQuery.isFetching}>Tentar novamente</Button>
       </div> : <ShopifyProductGrid
         title={pageTitle}
+        titleAs="h1"
         subtitle={pageSubtitle}
         products={visibleProducts}
         isLoading={isLoading}

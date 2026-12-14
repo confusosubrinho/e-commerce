@@ -4,6 +4,7 @@ import { Search, Home, ShoppingBag, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { StoreLayout } from "@/components/store/StoreLayout";
+import { PageSEO } from '@/components/seo/PageSEO';
 
 const NotFound = () => {
   const location = useLocation();
@@ -23,6 +24,7 @@ const NotFound = () => {
 
   return (
     <StoreLayout>
+      <PageSEO title="Página não encontrada | Vanessa Lima Shoes" description="Esta página não foi encontrada. Acesse a loja ou entre em contato com a Vanessa Lima Shoes." noindex />
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="text-center max-w-md mx-auto">
           <h1 className="text-7xl font-bold text-primary mb-4">404</h1>
@@ -54,7 +56,7 @@ const NotFound = () => {
               </Link>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
-              <Link to="/produtos">
+              <Link to="/mais-vendidos">
                 <ShoppingBag className="h-4 w-4 mr-2" />
                 Ver Produtos
               </Link>

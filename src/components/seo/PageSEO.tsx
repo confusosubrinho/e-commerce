@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { SITE_URL, normalizeSeoPath, INDEX_ROBOTS, serializeJsonLd } from '@/lib/seo';
 
 type JsonLd = Record<string, unknown>;
 
@@ -12,19 +13,6 @@ interface PageSEOProps {
   /** Um ou vários blocos JSON-LD (ex.: Product + BreadcrumbList). */
   jsonLd?: JsonLd | JsonLd[] | null;
   noindex?: boolean;
-}
-
-const SITE_URL = 'https://vanessalimashoes.com.br';
-
-/**
- * Normaliza o path para o canonical: remove query/hash, barra final duplicada
- * e força minúsculas — evitando URLs duplicadas para o mesmo conteúdo.
- */
-function normalizePath(rawPath: string): string {
-  const withoutQuery = rawPath.split('?')[0].split('#')[0];
-  const lowered = withoutQuery.toLowerCase();
-  if (lowered === '' || lowered === '/') return '/';
-  return lowered.endsWith('/') ? lowered.slice(0, -1) : lowered;
 }
 
 /**
@@ -41,10 +29,11 @@ export function PageSEO({
   jsonLd,
   noindex,
 }: PageSEOProps) {
-  const pathname = normalizePath(
+  const pathname = normalizeSeoPath(
     path ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
   );
   const url = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
+  const socialImage = image || `${SITE_URL}/og-home-primavera-verao.webp`;
   const blocks: JsonLd[] = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (
@@ -58,24 +47,27 @@ export function PageSEO({
       <meta property="og:url" content={url} />
       <meta property="og:type" content={type === 'product' ? 'product' : type} />
       <meta property="og:locale" content="pt_BR" />
-      {image && <meta property="og:image" content={image} />}
+      <meta property="og:site_name" content="Vanessa Lima Shoes" />
+      <meta property="og:image" content={socialImage} />
+      <meta property="og:image:alt" content={title || 'Vanessa Lima Shoes'} />
 
       {title && <meta name="twitter:title" content={title} />}
       {description && <meta name="twitter:description" content={description} />}
-      {image && <meta name="twitter:image" content={image} />}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={socialImage} />
 
       <meta
         name="robots"
         content={
           noindex
             ? 'noindex, nofollow'
-            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+            : INDEX_ROBOTS
         }
       />
 
       {blocks.map((block, index) => (
         <script key={index} type="application/ld+json">
-          {JSON.stringify(block)}
+          {serializeJsonLd(block)}
         </script>
       ))}
     </Helmet>

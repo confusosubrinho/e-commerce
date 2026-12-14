@@ -26,6 +26,8 @@ import { StickyAddToCart } from '@/components/store/StickyAddToCart';
 import { resolveImageUrl, shopifySrcSet } from '@/lib/imageUrl';
 import { shopifyNumericId, trackCommerce } from '@/lib/tracking';
 import { RestockRequestDialog } from '@/components/store/RestockRequestDialog';
+import { breadcrumbJsonLd, productJsonLd } from '@/lib/seo';
+import { PRODUCT_GUIDANCE } from '@/data/storeGuides';
 
 
 const ProductDetail = () => {
@@ -119,6 +121,7 @@ const ProductDetail = () => {
   if (isError || !product) {
     return (
       <StoreLayout>
+        <PageSEO title="Produto não encontrado | Vanessa Lima Shoes" description="Este produto não está disponível. Confira outros modelos na Vanessa Lima Shoes." noindex />
         <div className="container-custom py-16 text-center">
           <h1 className="text-2xl font-bold">Produto não encontrado</h1>
           <p className="text-muted-foreground mt-2">
@@ -180,24 +183,10 @@ const ProductDetail = () => {
         image={images[0]?.url ?? null}
         type="product"
         path={`/produto/${product.handle}`}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Product',
-          name: product.title,
-          description: plainDescription || undefined,
-          image: images.map((i) => i.url),
-          brand: { '@type': 'Brand', name: brandName },
-          offers: selectedVariant
-            ? {
-                '@type': 'Offer',
-                price: selectedVariant.price.amount,
-                priceCurrency: selectedVariant.price.currencyCode,
-                availability: selectedVariant.availableForSale
-                  ? 'https://schema.org/InStock'
-                  : 'https://schema.org/OutOfStock',
-              }
-            : undefined,
-        }}
+        jsonLd={[
+          productJsonLd(product, selectedVariant),
+          breadcrumbJsonLd([{ name: 'Início', path: '/' }, { name: product.title, path: `/produto/${product.handle}` }]),
+        ]}
       />
       <div className="container-custom py-4">
         <Link to="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary">
@@ -352,6 +341,20 @@ const ProductDetail = () => {
           )}
         </div>
       </div>
+
+      <section className="container-custom pb-10" aria-labelledby="product-guidance-heading">
+        <h2 id="product-guidance-heading" className="text-xl font-semibold mb-4">Antes de comprar</h2>
+        <div className="grid gap-5 md:grid-cols-3">
+          {PRODUCT_GUIDANCE.map((item) => <div key={item.title}>
+            <h3 className="font-medium mb-2">{item.title}</h3>
+            <p className="text-sm text-muted-foreground">{item.text}</p>
+          </div>)}
+        </div>
+        <div className="flex flex-wrap gap-5 mt-5 text-sm underline underline-offset-4">
+          <Link to="/atendimento">Tirar dúvidas com o atendimento</Link>
+          <Link to="/trocas">Trocas e Devoluções</Link>
+        </div>
+      </section>
 
       {(isLoadingRelated || (relatedProducts && relatedProducts.length > 0)) && (
         <FadeInOnScroll>

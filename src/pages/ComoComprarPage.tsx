@@ -1,21 +1,23 @@
 import { StoreLayout } from '@/components/store/StoreLayout';
 import { Search, ShoppingBag, CreditCard, Truck } from 'lucide-react';
 import { useStoreContact, formatPhone, getWhatsAppNumber } from '@/hooks/useStoreContact';
+import { PageSEO } from '@/components/seo/PageSEO';
+import { SERVICE_PAGES, SITE_NAME, breadcrumbJsonLd } from '@/lib/seo';
+import { BUYING_STEPS } from '@/data/storeGuides';
 
 export default function ComoComprarPage() {
   const { data: contact } = useStoreContact();
   const whatsappNum = getWhatsAppNumber(contact?.contact_whatsapp);
   const phoneDisplay = formatPhone(contact?.contact_phone || contact?.contact_whatsapp);
 
-  const steps = [
-    { icon: Search, title: '1. Escolha o produto', desc: 'Navegue pelas categorias ou utilize a busca para encontrar o calçado perfeito. Confira as fotos, descrição, tamanhos disponíveis e avaliações.' },
-    { icon: ShoppingBag, title: '2. Adicione ao carrinho', desc: 'Selecione o tamanho desejado e clique em "Adicionar ao Carrinho". Você pode continuar comprando e adicionar mais itens.' },
-    { icon: CreditCard, title: '3. Finalize o pagamento', desc: 'No carrinho, confira seus itens, calcule o frete pelo CEP e escolha a forma de pagamento: PIX com desconto, cartão de crédito parcelado ou boleto bancário.' },
-    { icon: Truck, title: '4. Receba em casa', desc: 'Após a confirmação do pagamento, seu pedido será preparado e enviado. Você receberá o código de rastreio por email para acompanhar a entrega.' },
-  ];
+  const icons = [Search, ShoppingBag, CreditCard, Truck];
+  const steps = BUYING_STEPS.map((step, index) => ({ ...step, icon: icons[index] }));
+  const seo = SERVICE_PAGES['como-comprar'];
 
   return (
     <StoreLayout>
+      <PageSEO title={`${seo.title} | ${SITE_NAME}`} description={seo.description} path="/como-comprar"
+        jsonLd={breadcrumbJsonLd([{ name: 'Início', path: '/' }, { name: seo.title, path: '/como-comprar' }])} />
       <div className="container-custom py-12">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-3xl font-bold mb-2">Como Comprar</h1>

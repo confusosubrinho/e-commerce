@@ -14,6 +14,7 @@
  * Precisa ser importado ANTES do cliente Supabase (primeiro import do main.tsx).
  */
 import bundled from '@/data/contentSnapshot.json';
+import { mergeContentSnapshots } from './contentSnapshotMerge';
 
 type Row = Record<string, unknown>;
 let TABLES = bundled as unknown as Record<string, Row[]>;
@@ -155,7 +156,7 @@ async function loadRemoteSnapshot(): Promise<void> {
     const res = await originalFetch(REMOTE_SNAPSHOT_URL, { cache: 'no-cache', signal: controller.signal });
     if (!res.ok) return;
     const body = await res.json();
-    if (isValidSnapshot(body?.tables)) TABLES = body.tables;
+    if (isValidSnapshot(body?.tables)) TABLES = mergeContentSnapshots(body.tables, bundled as unknown as Record<string, Row[]>);
   } catch {
     // Mantém o snapshot embutido.
   } finally {
@@ -181,7 +182,7 @@ export async function publishContentSnapshot(authorization = lastAuthorization):
     });
     const body = await res.json().catch(() => null);
     if (!res.ok || !body?.ok) throw new Error(body?.error ?? `HTTP ${res.status}`);
-    if (isValidSnapshot(body.data?.tables)) TABLES = body.data.tables;
+    if (isValidSnapshot(body.data?.tables)) TABLES = mergeContentSnapshots(body.data.tables, bundled as unknown as Record<string, Row[]>);
     emitStatus('published', { publishedAt: body.data?.published_at });
     return true;
   } catch (error) {

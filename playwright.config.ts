@@ -3,6 +3,8 @@ import path from 'path';
 
 export default defineConfig({
   testDir: './e2e',
+  // Static-document checks run against the production build on port 4173.
+  testIgnore: '**/seo.spec.ts',
   globalSetup: path.resolve(process.cwd(), 'e2e', 'global-setup.ts'),
   fullyParallel: false,
   forbidOnly: !!process.env.CI,

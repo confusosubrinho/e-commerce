@@ -1,5 +1,6 @@
 /**
- * Gera public/sitemap.xml antes de `vite dev` e `vite build` (hooks predev/prebuild).
+ * Gera public/sitemap.xml para desenvolvimento (hook predev).
+ * O build de produção gera seu sitemap junto com os documentos em public-prerender.ts.
  *
  * Fonte dos dados: Shopify Storefront API (mesma origem usada pela loja).
  * Só entram URLs públicas e indexáveis — carrinho, checkout, conta, admin,
@@ -9,6 +10,7 @@
 import { writeFileSync } from 'fs';
 import { resolve } from 'path';
 import { SITE_URL, fetchAll } from './shopify-storefront';
+import snapshot from '../src/data/contentSnapshot.json';
 
 interface SitemapEntry {
   path: string;
@@ -32,12 +34,12 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: '/politica-privacidade', changefreq: 'yearly', priority: '0.3' },
   { path: '/termos', changefreq: 'yearly', priority: '0.3' },
   { path: '/atendimento', changefreq: 'monthly', priority: '0.5' },
-  { path: '/blog', changefreq: 'weekly', priority: '0.5' },
+  ...(snapshot.blog_settings.some((row) => row.is_active) ? [{ path: '/blog', changefreq: 'weekly' as const, priority: '0.5' }] : []),
 ];
 
 const PRODUCTS_QUERY = `
   query SitemapProducts($cursor: String) {
-    products(first: 250, after: $cursor, query: "available_for_sale:true") {
+    products(first: 250, after: $cursor) {
       pageInfo { hasNextPage endCursor }
       edges {
         node {
