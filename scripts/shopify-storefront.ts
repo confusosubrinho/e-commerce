@@ -34,8 +34,8 @@ export async function fetchAll<N>(query: string, key: 'products' | 'collections'
   const nodes: N[] = [];
   let cursor: string | null = null;
   for (let page = 0; page < maxPages; page++) {
-    const data: Record<string, Connection<N>> | null = await storefront(query, { cursor });
-    const conn = data?.[key];
+    const data: Record<string, Connection<N>> | null = await storefront<Record<string, Connection<N>>>(query, { cursor });
+    const conn: Connection<N> | undefined = data?.[key];
     if (!conn) break;
     nodes.push(...conn.edges.map((e) => e.node));
     if (!conn.pageInfo.hasNextPage) break;
