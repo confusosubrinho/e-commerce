@@ -10,6 +10,7 @@ import { FeedbackPreferencesDialog } from './FeedbackPreferencesDialog';
 import { useBlogSettings } from '@/hooks/useBlog';
 import { SHOPIFY_ACCOUNT_URL } from '@/lib/shopify/client';
 import { setConsent } from '@/lib/tracking';
+import { PaymentMark, SecurityMark } from './FooterMarks';
 
 interface PaymentMethod {
   id: string;
@@ -66,19 +67,19 @@ export function Footer() {
     ) : seal.html_code ? (
       <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(seal.html_code) }} />
     ) : (
-      <span className="text-xs font-bold">{seal.title}</span>
+      <SecurityMark title={seal.title} />
     );
 
     if (seal.link_url) {
       return (
-        <a key={seal.id} href={seal.link_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-secondary-foreground/10 px-3 py-2 rounded-lg hover:bg-secondary-foreground/20 transition-colors">
+        <a key={seal.id} href={seal.link_url} target="_blank" rel="noopener noreferrer" className="flex items-center rounded hover:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
           {content}
         </a>
       );
     }
 
     return (
-      <div key={seal.id} className="flex items-center gap-2 bg-secondary-foreground/10 px-3 py-2 rounded-lg">
+      <div key={seal.id} className="flex items-center">
         {content}
       </div>
     );
@@ -168,19 +169,11 @@ export function Footer() {
               <div className="flex flex-wrap gap-2 justify-center">
                 {paymentMethods?.map((pm) => (
                   pm.link_url ? (
-                    <a key={pm.id} href={pm.link_url} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
-                      {pm.image_url ? (
-                        <img src={pm.image_url} alt={pm.name} className="h-7 object-contain rounded" />
-                      ) : (
-                        <span className="bg-secondary-foreground/10 text-secondary-foreground/80 px-2.5 py-1 rounded text-xs font-medium">{pm.name}</span>
-                      )}
+                    <a key={pm.id} href={pm.link_url} target="_blank" rel="noopener noreferrer" className="rounded hover:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                      <PaymentMark name={pm.name} imageUrl={pm.image_url} />
                     </a>
                   ) : (
-                    pm.image_url ? (
-                      <img key={pm.id} src={pm.image_url} alt={pm.name} className="h-7 object-contain rounded" />
-                    ) : (
-                      <span key={pm.id} className="bg-secondary-foreground/10 text-secondary-foreground/80 px-2.5 py-1 rounded text-xs font-medium">{pm.name}</span>
-                    )
+                    <PaymentMark key={pm.id} name={pm.name} imageUrl={pm.image_url} />
                   )
                 ))}
               </div>

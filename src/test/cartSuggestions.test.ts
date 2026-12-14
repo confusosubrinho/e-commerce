@@ -10,10 +10,11 @@ const product = (id: string, price: number, available = true): ShopifyProductNod
 
 describe('meta de frete grátis e compre junto', () => {
   it('calcula quanto falta em centavos e considera o limite exato', () => {
-    expect(freeShippingProgress(164.5, 299)?.remaining).toBe(134.5);
-    expect(freeShippingProgress(298.99, 299)?.remaining).toBe(0.01);
-    expect(freeShippingProgress(299, 299)).toMatchObject({ reached: true, remaining: 0, percent: 100 });
-    expect(freeShippingProgress(350, 299)?.percent).toBe(100);
+    expect(freeShippingProgress(164.5, 399)?.remaining).toBe(234.5);
+    expect(freeShippingProgress(299, 399)).toMatchObject({ reached: false, remaining: 100 });
+    expect(freeShippingProgress(398.99, 399)?.remaining).toBe(0.01);
+    expect(freeShippingProgress(399, 399)).toMatchObject({ reached: true, remaining: 0, percent: 100 });
+    expect(freeShippingProgress(450, 399)?.percent).toBe(100);
   });
   it('não inventa benefício quando não há meta configurada', () => {
     expect(freeShippingProgress(100, 0)).toBeNull();

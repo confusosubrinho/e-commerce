@@ -8,9 +8,12 @@ Implementado em 20/10/2026.
   de conteúdo. Esse valor é editável em Configurações → Geral → Meta de frete grátis.
   Zero oculta o contador. Os campos antigos `shipping_free_enabled` e
   `shipping_free_min_value` pertencem ao checkout local aposentado e não são usados.
-- Valor encontrado no início: R$ 299. Textos editoriais anunciam R$ 399. Nenhum valor
-  foi alterado automaticamente: a loja deve manter a meta, os textos e a regra de
-  frete da Yampi alinhados. A UI informa que as condições são confirmadas no checkout.
+- Em 14/12/2026, por solicitação da loja, a meta do snapshot local passou de R$ 299
+  para R$ 399, alinhada aos textos editoriais. A loja aplicou
+  `supabase/migration-target/010_free_shipping_threshold_399.sql`; consulta pública
+  confirmou R$ 399 no banco. O snapshot remoto ainda estava em R$ 299 na conferência:
+  falta clicar em “Publicar no site” no admin. Manter a regra comercial da Yampi em R$ 399 também.
+  A UI informa que as condições são confirmadas no checkout.
 - `cartSuggestions.ts` calcula em centavos. Sugestões vêm da Shopify somente com o
   drawer aberto e meta pendente. Produtos já no carrinho e variantes esgotadas são
   excluídos; a ordenação prefere completar a meta com o menor excedente possível.

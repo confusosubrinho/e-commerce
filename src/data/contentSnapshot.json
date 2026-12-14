@@ -1323,7 +1323,7 @@
   "store_settings_public": [
     {
       "id": "0e126fae-a17c-4401-a2dd-40c400953619",
-      "free_shipping_threshold": 299,
+      "free_shipping_threshold": 399,
       "max_installments": 10,
       "installments_without_interest": 5,
       "installment_interest_rate": 2.49,
