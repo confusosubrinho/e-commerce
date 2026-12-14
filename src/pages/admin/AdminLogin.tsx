@@ -151,14 +151,14 @@ export default function AdminLogin() {
     }
   };
 
-  const logLoginAttempt = async (email: string, success: boolean, tenantIdForLog: string) => {
+  const logSuccessfulAdminLogin = async (email: string, tenantIdForLog: string) => {
     try {
       await supabase.from('login_attempts').insert({
-        email: email.toLowerCase(),
-        success,
+        email: email.trim().toLowerCase(),
+        success: true,
         tenant_id: tenantIdForLog,
       });
-    } catch { /* silent */ }
+    } catch { /* O acesso não deve ser interrompido por uma falha de auditoria. */ }
   };
 
   const onSubmit = async (data: LoginFormData) => {
@@ -178,7 +178,6 @@ export default function AdminLogin() {
       if (error) {
         const newAttempts = failedAttempts + 1;
         setFailedAttempts(newAttempts);
-        await logLoginAttempt(data.email, false, tenantId);
 
         if (newAttempts >= MAX_ATTEMPTS) {
           const lockout = new Date(Date.now() + LOCKOUT_MINUTES * 60 * 1000);
@@ -203,12 +202,11 @@ export default function AdminLogin() {
 
       if (!roles || roles.length === 0) {
         await supabase.auth.signOut();
-        await logLoginAttempt(data.email, false, tenantId);
         toast({ title: 'Acesso negado. Você não é administrador.', variant: 'destructive' });
         return;
       }
 
-      await logLoginAttempt(data.email, true, tenantId);
+      await logSuccessfulAdminLogin(data.email, tenantId);
       setFailedAttempts(0);
 
       // Check for MFA
