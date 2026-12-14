@@ -49,10 +49,10 @@ function SuggestedProduct({ product, price, onNavigate }: { product: ShopifyProd
       <Link to={`/produto/${product.handle}`} onClick={onNavigate} className="text-sm font-medium leading-snug hover:underline">{product.title}</Link>
       <p className="text-sm font-semibold">{selected ? formatCurrency(Number(selected.price.amount)) : `A partir de ${formatCurrency(price)}`}</p>
       {variants.length > 1 && <Select value={choice} onValueChange={setChoice}>
-        <SelectTrigger className="h-10 text-xs" aria-label={`Escolher opção de ${product.title}`}><SelectValue placeholder="Escolha cor / tamanho" /></SelectTrigger>
+        <SelectTrigger className="min-h-11 text-sm" aria-label={`Escolher opção de ${product.title}`}><SelectValue placeholder="Escolha cor / tamanho" /></SelectTrigger>
         <SelectContent><SelectGroup>{variants.map((v) => <SelectItem key={v.id} value={v.id}>{v.title} · {formatCurrency(Number(v.price.amount))}</SelectItem>)}</SelectGroup></SelectContent>
       </Select>}
-      <Button variant="outline" size="sm" onClick={add} disabled={!selected || adding || cartBusy}>
+      <Button variant="outline" size="sm" className="min-h-11" onClick={add} disabled={!selected || adding || cartBusy}>
         {adding ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />} Adicionar
       </Button>
       {error && <p role="alert" className="text-xs text-destructive">{error}</p>}

@@ -103,7 +103,7 @@ export function ShopifyProductCard({ product }: Props) {
   return (
     <Link
       to={productUrl}
-      className={`group card-product card-lift block rounded-lg overflow-hidden shadow-sm hover:shadow-md bg-background border border-border/40 ${
+      className={`group/product card-product card-lift block rounded-lg overflow-hidden shadow-sm hover:shadow-md bg-background border border-border/40 ${
         isOutOfStock ? 'opacity-65' : ''
       }`}
     >
@@ -115,7 +115,7 @@ export function ShopifyProductCard({ product }: Props) {
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 48vw"
             alt={primaryImage.altText || node.title}
             className={`w-full h-full object-cover transition-all duration-500 ${
-              secondaryImage ? 'group-hover:opacity-0' : 'group-hover:scale-110'
+              secondaryImage ? 'md:[@media(hover:hover)_and_(pointer:fine)]:group-hover/product:opacity-0' : '[@media(hover:hover)_and_(pointer:fine)]:group-hover/product:scale-110'
             }`}
             loading="lazy"
             decoding="async"
@@ -131,7 +131,7 @@ export function ShopifyProductCard({ product }: Props) {
             srcSet={shopifySrcSet(secondaryImage.url, [360, 540, 720])}
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 48vw"
             alt={`${node.title} - foto alternativa`}
-            className="absolute inset-0 hidden md:block w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            className="absolute inset-0 hidden md:block w-full h-full object-cover opacity-0 transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:group-hover/product:opacity-100"
             loading="lazy"
             decoding="async"
           />
@@ -162,7 +162,7 @@ export function ShopifyProductCard({ product }: Props) {
             e.stopPropagation();
             toggleFavorite(node.handle);
           }}
-          className="absolute top-2 right-2 bg-background/80 p-1.5 rounded-full hover:bg-background transition-all shadow-sm"
+          className="absolute top-1 right-1 flex h-11 w-11 items-center justify-center bg-background/80 rounded-full hover:bg-background transition-all shadow-sm"
         >
           <Heart className={`h-4 w-4 ${favorite ? 'fill-primary text-primary' : 'text-muted-foreground'}`} />
         </button>
@@ -172,7 +172,7 @@ export function ShopifyProductCard({ product }: Props) {
             type="button"
             onClick={(event) => { if (!isOutOfStock) handleQuickAdd(event); }}
             disabled={isLoading}
-            className="absolute bottom-2 right-2 bg-primary text-primary-foreground p-2.5 rounded-full max-md:opacity-100 opacity-0 md:group-hover:opacity-100 transition-all duration-200 hover:bg-primary/90 shadow-lg btn-press disabled:opacity-50"
+            className="absolute bottom-1 right-1 flex h-11 w-11 items-center justify-center bg-primary text-primary-foreground rounded-full opacity-100 [@media(hover:hover)_and_(pointer:fine)]:md:opacity-0 md:group-hover/product:opacity-100 transition-all duration-200 hover:bg-primary/90 shadow-lg btn-press disabled:opacity-50"
             aria-label={isOutOfStock ? `Pedir aviso de reposição de ${node.title}` : `Adicionar ${node.title} ao carrinho`}
             title={isOutOfStock ? 'Avise-me quando chegar' : 'Comprar'}
           >
@@ -182,7 +182,7 @@ export function ShopifyProductCard({ product }: Props) {
       </div>
 
       <div className="p-3">
-        <h3 className="font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2 text-sm leading-snug min-h-[2.5rem]">
+        <h3 className="font-medium text-foreground group-hover/product:text-primary transition-colors line-clamp-2 text-sm leading-snug min-h-[2.5rem]">
           {node.title}
         </h3>
         {isOutOfStock && <p className="mt-1 text-xs font-medium text-primary">Avise-me quando chegar</p>}
@@ -198,12 +198,12 @@ export function ShopifyProductCard({ product }: Props) {
             <p className="price-current text-base font-bold">{formatCurrency(minPrice)}</p>
           )}
           {applyPix && pixDiscountAmount > 0 && (
-            <p className="text-[11px] font-semibold text-primary">
+            <p className="text-xs leading-relaxed font-semibold text-primary">
               {formatCurrency(pixPrice)} no PIX
             </p>
           )}
           {installmentDisplay && (
-            <p className="text-[11px] font-medium text-foreground/80 pt-0.5">
+            <p className="text-xs leading-relaxed font-medium text-foreground/80 pt-0.5">
               {installmentDisplay.primaryText}
             </p>
           )}

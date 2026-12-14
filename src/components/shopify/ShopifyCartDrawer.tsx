@@ -58,8 +58,8 @@ export function ShopifyCartDrawer({ withTrigger = true, open, onOpenChange }: Pr
           </Button>
         </SheetTrigger>
       )}
-      <SheetContent className="w-[85vw] max-w-lg flex flex-col p-0">
-        <SheetHeader className="p-4 pb-0">
+      <SheetContent className="w-full max-w-full sm:max-w-lg flex flex-col p-0">
+        <SheetHeader className="shrink-0 p-4 pr-16 pb-0">
           <SheetTitle>Carrinho de Compras</SheetTitle>
         </SheetHeader>
 
@@ -73,7 +73,7 @@ export function ShopifyCartDrawer({ withTrigger = true, open, onOpenChange }: Pr
           </div>
         ) : (
           <>
-            <div className="flex-1 overflow-y-auto px-4 py-3">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
               <div className="space-y-3">
                 {items.map((item) => (
                   <div key={item.variantId} className="flex gap-3 border-b pb-3">
@@ -99,19 +99,20 @@ export function ShopifyCartDrawer({ withTrigger = true, open, onOpenChange }: Pr
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7 flex-shrink-0 text-muted-foreground hover:text-destructive"
+                          className="h-11 w-11 flex-shrink-0 text-muted-foreground hover:text-destructive"
                           onClick={() => removeItem(item.variantId)}
                           aria-label={`Remover ${item.product.title}`}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
                       </div>
-                      <div className="flex items-center justify-between mt-1.5">
-                        <div className="flex items-center border rounded-lg">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mt-1.5">
+                        <div className="flex shrink-0 items-center border rounded-lg">
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-6 w-6"
+                            className="h-11 w-11"
+                            aria-label={`Diminuir quantidade de ${item.product.title}`}
                             onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
                           >
                             <Minus className="h-3 w-3" />
@@ -120,7 +121,8 @@ export function ShopifyCartDrawer({ withTrigger = true, open, onOpenChange }: Pr
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-6 w-6"
+                            className="h-11 w-11"
+                            aria-label={`Aumentar quantidade de ${item.product.title}`}
                             onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
                           >
                             <Plus className="h-3 w-3" />
@@ -137,14 +139,14 @@ export function ShopifyCartDrawer({ withTrigger = true, open, onOpenChange }: Pr
               <div className="mt-4"><CartRecommendations subtotal={totalPrice} active={isOpen} onNavigate={() => setIsOpen(false)} /></div>
             </div>
 
-            <div className="border-t px-4 py-3 space-y-2 bg-background">
+            <div className="shrink-0 border-t px-4 py-3 space-y-2 bg-background pb-[max(0.75rem,env(safe-area-inset-bottom))]">
               <div className="flex justify-between text-base font-bold">
                 <span>Total:</span>
                 <span>{formatCurrency(totalPrice)}</span>
               </div>
               <Button
                 onClick={handleCheckout}
-                className="w-full"
+                className="w-full min-h-11"
                 size="sm"
                 disabled={isLoading || isSyncing || isRedirecting || items.length === 0}
               >
@@ -160,7 +162,7 @@ export function ShopifyCartDrawer({ withTrigger = true, open, onOpenChange }: Pr
               {checkoutError && <p role="alert" className="text-sm text-destructive">{checkoutError}</p>}
               <Button
                 variant="outline"
-                className="w-full"
+                className="w-full min-h-11"
                 size="sm"
                 onClick={() => {
                   setIsOpen(false);
@@ -169,7 +171,7 @@ export function ShopifyCartDrawer({ withTrigger = true, open, onOpenChange }: Pr
               >
                 Ver carrinho
               </Button>
-              <p className="text-[11px] text-muted-foreground text-center">
+              <p className="text-xs text-muted-foreground text-center">
                 Pagamento processado em ambiente seguro
               </p>
             </div>

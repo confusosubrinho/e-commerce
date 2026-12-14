@@ -1,6 +1,8 @@
 import { ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/pricingEngine';
+import { useRef } from 'react';
+import { useElementCssHeight } from '@/hooks/useElementCssHeight';
 
 interface StickyAddToCartProps {
   productName: string;
@@ -27,6 +29,8 @@ export function StickyAddToCart({
   onScrollToVariant,
   visible,
 }: StickyAddToCartProps) {
+  const barRef = useRef<HTMLDivElement>(null);
+  useElementCssHeight(barRef, '--mobile-buy-bar-height', visible);
   if (!visible) return null;
 
   const handleClick = () => {
@@ -48,8 +52,8 @@ export function StickyAddToCart({
     : '';
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border shadow-[0_-2px_10px_rgba(0,0,0,0.08)] safe-area-pb animate-slide-up md:hidden">
-      <div className="flex items-center gap-3 px-4 py-3">
+    <div ref={barRef} data-mobile-buy-bar className="fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border shadow-[0_-2px_10px_rgba(0,0,0,0.08)] safe-area-pb animate-slide-up md:hidden">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-3">
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium truncate">{productName}</p>
           <p className="text-base font-bold text-foreground">{formatCurrency(currentPrice)}</p>
@@ -57,7 +61,7 @@ export function StickyAddToCart({
         <Button
           onClick={handleClick}
           disabled={!isInStock && !onRestock}
-          className="rounded-full h-12 px-5 text-sm font-semibold shrink-0"
+          className="max-w-[55vw] rounded-full min-h-12 h-auto py-3 px-4 whitespace-normal text-sm font-semibold"
         >
           {!isInStock
             ? onRestock ? 'Avise-me' : 'Indisponível'

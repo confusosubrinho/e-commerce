@@ -203,7 +203,7 @@ export function HomeSectionsManager() {
           {sections?.map((section, index) => (
             <Card key={section.id} className={!section.is_active ? 'opacity-50' : ''} {...getDragProps(index)}>
               <CardContent className="p-3">
-                <div className="flex items-center gap-3">
+                <div className="admin-record-row flex items-center gap-3">
                   <GripVertical className="h-4 w-4 text-muted-foreground cursor-grab flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -219,7 +219,7 @@ export function HomeSectionsManager() {
                     </div>
                     {section.subtitle && <p className="text-xs text-muted-foreground truncate">{section.subtitle}</p>}
                   </div>
-                  <div className="flex gap-1 flex-shrink-0">
+                  <div className="admin-record-actions flex gap-1 flex-shrink-0">
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openDialog(section)}>
                       <Pencil className="h-3.5 w-3.5" />
                     </Button>

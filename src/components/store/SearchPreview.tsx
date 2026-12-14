@@ -106,7 +106,8 @@ export function SearchPreview({ onSearch, onFocus, className }: SearchPreviewPro
               onFocus?.();
             }}
             onKeyDown={handleKeyDown}
-            className="w-full h-12 pl-5 pr-12 text-base rounded-full border-2 border-muted bg-muted/50 focus:bg-background focus:border-primary"
+            className={`w-full h-12 pl-5 ${query ? 'pr-28' : 'pr-14'} text-base rounded-full border-2 border-muted bg-muted/50 focus:bg-background focus:border-primary`}
+            aria-label="Buscar produtos"
             role="combobox"
             aria-expanded={isOpen}
             aria-autocomplete="list"
@@ -119,7 +120,7 @@ export function SearchPreview({ onSearch, onFocus, className }: SearchPreviewPro
                 setQuery('');
                 setIsOpen(false);
               }}
-              className="absolute right-12 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="absolute right-14 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
               aria-label="Limpar busca"
             >
               <X className="h-4 w-4" />
@@ -129,7 +130,8 @@ export function SearchPreview({ onSearch, onFocus, className }: SearchPreviewPro
             type="submit"
             variant="ghost"
             size="icon"
-            className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full"
+            className="absolute right-1 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full"
+            aria-label="Executar busca"
           >
             {isLoading ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -142,7 +144,7 @@ export function SearchPreview({ onSearch, onFocus, className }: SearchPreviewPro
 
       {/* Search Results Preview */}
       {isOpen && results.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-background border rounded-lg shadow-xl z-50 max-h-[400px] overflow-y-auto" role="listbox">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-background border rounded-lg shadow-xl z-50 max-h-[min(400px,calc(100dvh-var(--store-header-height,10rem)-1rem))] overflow-y-auto overscroll-contain" role="listbox">
           <div className="p-2">
             {results.map((product, index) => {
               const primaryImage = product.images.edges[0]?.node;

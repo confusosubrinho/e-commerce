@@ -97,7 +97,7 @@ export function BannerImageOptionsDialog({
 
             {isLargerThanMax && (
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="admin-toolbar flex flex-wrap items-center justify-between">
                   <Label htmlFor="resize">Redimensionar para 1920×600 (recomendado)</Label>
                   <Switch
                     id="resize"
@@ -112,7 +112,7 @@ export function BannerImageOptionsDialog({
             )}
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="admin-toolbar flex flex-wrap items-center justify-between">
                 <Label htmlFor="compress">Comprimir para melhorar a velocidade</Label>
                 <Switch id="compress" checked={compress} onCheckedChange={setCompress} />
               </div>
@@ -134,7 +134,7 @@ export function BannerImageOptionsDialog({
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="admin-toolbar flex flex-wrap items-center justify-between">
                 <Label htmlFor="webp">Converter para WebP (recomendado)</Label>
                 <Switch id="webp" checked={convertToWebP} onCheckedChange={setConvertToWebP} />
               </div>

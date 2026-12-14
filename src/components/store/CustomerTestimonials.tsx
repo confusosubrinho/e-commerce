@@ -200,7 +200,7 @@ export function CustomerTestimonials() {
         {/* Carousel */}
         <div className="relative">
           {canScrollLeft && (
-            <button onClick={() => scroll('left')} className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/80 shadow-md flex items-center justify-center hover:bg-white transition-colors -ml-2 md:-ml-5" aria-label="Anterior">
+            <button onClick={() => scroll('left')} className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/80 shadow-md flex items-center justify-center hover:bg-white transition-colors" aria-label="Anterior">
               <ChevronLeft className="h-5 w-5 text-gray-600" />
             </button>
           )}
@@ -257,7 +257,7 @@ export function CustomerTestimonials() {
           </div>
 
           {canScrollRight && (
-            <button onClick={() => scroll('right')} className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/80 shadow-md flex items-center justify-center hover:bg-white transition-colors -mr-2 md:-mr-5" aria-label="Próximo">
+            <button onClick={() => scroll('right')} className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/80 shadow-md flex items-center justify-center hover:bg-white transition-colors" aria-label="Próximo">
               <ChevronRight className="h-5 w-5 text-gray-600" />
             </button>
           )}

@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import logo from '@/assets/logo.png';
 import { SocialIcons } from './SocialIcons';
-import { useStoreContact, formatPhone } from '@/hooks/useStoreContact';
+import { useStoreContact, formatPhone, getWhatsAppNumber } from '@/hooks/useStoreContact';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
-import { FeedbackPreferencesDialog } from './FeedbackPreferencesDialog';
 import { useBlogSettings } from '@/hooks/useBlog';
 import { SHOPIFY_ACCOUNT_URL } from '@/lib/shopify/client';
 import { setConsent } from '@/lib/tracking';
@@ -120,10 +119,7 @@ export function Footer() {
               <li><Link to="/rastreio" className="hover:text-primary transition-colors">Rastrear Pedido</Link></li>
               <li><Link to="/mais-vendidos" className="hover:text-primary transition-colors">Mais Vendidos</Link></li>
               <li>
-                <FeedbackPreferencesDialog />
-              </li>
-              <li>
-                <button type="button" onClick={() => setConsent(null)} className="hover:text-primary transition-colors">
+                <button type="button" onClick={() => setConsent(null)} className="min-h-11 hover:text-primary transition-colors">
                   Preferências de cookies
                 </button>
               </li>
@@ -133,6 +129,14 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider">Contato</h4>
             <ul className="space-y-3 text-sm text-secondary-foreground/80">
+              {contact?.contact_whatsapp && (
+                <li>
+                  <a href={`https://wa.me/${getWhatsAppNumber(contact.contact_whatsapp)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-primary transition-colors">
+                    <MessageCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
+                    Fale pelo WhatsApp
+                  </a>
+                </li>
+              )}
               {contact?.contact_phone && (
                 <li className="flex items-center gap-2">
                   <Phone className="h-4 w-4 text-primary flex-shrink-0" />
@@ -163,10 +167,10 @@ export function Footer() {
       {/* Payment methods & security seals */}
       <div className="border-t border-secondary-foreground/10">
         <div className="container-custom py-6">
-          <div className="flex flex-col gap-6">
-            <div className="text-center">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+            <div className="min-w-0 text-center md:text-left">
               <h4 className="font-semibold mb-3 text-xs uppercase tracking-wider text-secondary-foreground/60">Formas de Pagamento</h4>
-              <div className="flex flex-wrap gap-2 justify-center">
+              <div className="flex flex-wrap gap-2 justify-center md:justify-start">
                 {paymentMethods?.map((pm) => (
                   pm.link_url ? (
                     <a key={pm.id} href={pm.link_url} target="_blank" rel="noopener noreferrer" className="rounded hover:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
@@ -180,9 +184,9 @@ export function Footer() {
             </div>
 
             {seals && seals.length > 0 && (
-              <div className="text-center">
+              <div className="min-w-0 text-center md:text-right">
                 <h4 className="font-semibold mb-3 text-xs uppercase tracking-wider text-secondary-foreground/60">Segurança</h4>
-                <div className="flex gap-3 justify-center flex-wrap">
+                <div className="flex gap-3 justify-center md:justify-end flex-wrap">
                   {seals.map(renderSeal)}
                 </div>
               </div>
@@ -191,22 +195,17 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Company info */}
-      {(contact?.cnpj || contact?.full_address) && (
-        <div className="border-t border-secondary-foreground/10">
-          <div className="container-custom py-3">
-            <p className="text-[10px] sm:text-xs text-secondary-foreground/40 text-center leading-relaxed">
+      {/* Company info & copyright */}
+      <div className="border-t border-secondary-foreground/10">
+        <div className="container-custom grid grid-cols-1 gap-3 py-4 md:grid-cols-2 md:gap-8">
+          {(contact?.cnpj || contact?.full_address) && (
+            <p className="min-w-0 break-words text-xs text-secondary-foreground/60 text-center md:text-left leading-relaxed">
               {storeName}
               {contact.cnpj && ` · CNPJ: ${contact.cnpj}`}
               {contact.full_address && ` · ${contact.full_address}`}
             </p>
-          </div>
-        </div>
-      )}
-
-      <div className="border-t border-secondary-foreground/10">
-        <div className="container-custom py-3">
-          <p className="text-[10px] text-secondary-foreground/30 text-center">
+          )}
+          <p className="min-w-0 text-xs text-secondary-foreground/60 text-center md:text-right leading-relaxed md:col-start-2">
             © {new Date().getFullYear()} {storeName}. Todos os direitos reservados.
           </p>
         </div>

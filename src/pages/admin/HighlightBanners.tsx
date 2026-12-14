@@ -152,7 +152,7 @@ export default function HighlightBannersAdmin() {
                 <TableRow key={banner.id} {...getDragProps(index)}>
                   <TableCell><GripVertical className="h-4 w-4 text-muted-foreground cursor-grab" /></TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-3">
+                    <div className="admin-record-row flex items-center gap-3">
                       <img src={banner.image_url} alt={banner.title || 'Banner'} className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg object-cover" />
                       <p className="font-medium text-sm">{banner.title || 'Sem título'}</p>
                     </div>
@@ -208,7 +208,7 @@ export default function HighlightBannersAdmin() {
                 </label>
               </div>
             </div>
-            <div className="flex items-center justify-between"><Label>Ativo</Label><Switch checked={formData.is_active} onCheckedChange={(checked) => setFormData({ ...formData, is_active: checked })} /></div>
+            <div className="admin-toolbar flex flex-wrap items-center justify-between"><Label>Ativo</Label><Switch checked={formData.is_active} onCheckedChange={(checked) => setFormData({ ...formData, is_active: checked })} /></div>
             <div className="flex justify-end gap-2 pt-4">
               <Button type="button" variant="outline" onClick={handleCloseDialog}>Cancelar</Button>
               <Button type="submit" disabled={saveMutation.isPending || isUploading}>{saveMutation.isPending || isUploading ? 'Salvando...' : 'Salvar'}</Button>

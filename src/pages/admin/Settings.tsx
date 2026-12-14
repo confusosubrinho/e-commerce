@@ -267,7 +267,7 @@ export default function Settings() {
                 <CardDescription>Configure o que aparece nos cards de produto</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="flex items-center justify-between">
+                <div className="admin-toolbar flex flex-wrap items-center justify-between">
                   <div>
                     <Label>Mostrar variações no grid</Label>
                     <p className="text-xs text-muted-foreground">Exibe os tamanhos disponíveis nos cards de produto</p>
@@ -382,7 +382,7 @@ export default function Settings() {
 
         <Card className="mt-6 bg-muted/30">
           <CardContent className="pt-6">
-            <div className="flex items-center justify-between flex-wrap gap-3">
+            <div className="admin-toolbar flex flex-wrap items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-2">
                 <Activity className="h-5 w-5 text-muted-foreground" />
                 <div>

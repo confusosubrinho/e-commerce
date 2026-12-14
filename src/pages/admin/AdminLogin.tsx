@@ -14,6 +14,7 @@ import { useStoreSettings } from '@/hooks/useStoreContent';
 import { useTenant } from '@/hooks/useTenant';
 import logoFallback from '@/assets/logo.png';
 import { isPasswordRecoveryLanding } from '@/lib/authRecovery';
+import { useAdminSurface } from '@/hooks/useAdminViewport';
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -26,6 +27,7 @@ const MAX_ATTEMPTS = 5;
 const LOCKOUT_MINUTES = 15;
 
 export default function AdminLogin() {
+  useAdminSurface();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { data: storeSettings } = useStoreSettings();
@@ -257,7 +259,7 @@ export default function AdminLogin() {
   const isLocked = lockoutUntil && new Date() < lockoutUntil;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-sidebar px-4">
+    <div className="min-h-dvh flex items-center justify-center bg-sidebar px-4 py-6">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <img src={logoSrc} alt={storeName} className="h-12 mx-auto mb-4 object-contain max-w-[200px]" />
@@ -366,7 +368,7 @@ export default function AdminLogin() {
                   )}
                 </div>
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="admin-toolbar flex flex-wrap items-center justify-between">
                     <Label htmlFor="password">Senha</Label>
                     <button type="button" className="text-xs text-primary hover:underline" onClick={() => setMode('forgot')}>
                       Esqueci minha senha

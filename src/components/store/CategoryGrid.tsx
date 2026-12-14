@@ -46,7 +46,7 @@ export function CategoryGrid() {
             onClick={() => scroll('left')}
             aria-label="Ver categorias anteriores"
             title="Ver categorias anteriores"
-            className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 bg-background shadow-lg rounded-full hidden md:flex"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 h-11 w-11 bg-background shadow-lg rounded-full hidden md:flex"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </Button>
@@ -56,7 +56,7 @@ export function CategoryGrid() {
             onClick={() => scroll('right')}
             aria-label="Ver mais categorias"
             title="Ver mais categorias"
-            className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 bg-background shadow-lg rounded-full hidden md:flex"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 h-11 w-11 bg-background shadow-lg rounded-full hidden md:flex"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </Button>

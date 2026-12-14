@@ -89,7 +89,7 @@ export default function Team() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar flex flex-wrap items-center justify-between">
         <div>
           <h1 className="text-xl md:text-3xl font-bold">Equipe & Acessos</h1>
           <p className="text-sm text-muted-foreground">Gerencie quem pode acessar o painel administrativo</p>
@@ -146,7 +146,7 @@ export default function Team() {
                   {ROLE_LABELS[m.role as AdminRole] || m.role}
                 </Badge>
               </div>
-              <div className="flex items-center justify-between text-sm">
+              <div className="admin-toolbar flex flex-wrap items-center justify-between text-sm">
                 <span className="text-muted-foreground">
                   {m.last_access
                     ? `Último acesso: ${formatDistanceToNow(new Date(m.last_access), { addSuffix: true, locale: ptBR })}`

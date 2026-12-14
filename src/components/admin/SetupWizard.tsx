@@ -226,7 +226,7 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
       <div className="w-full max-w-2xl bg-background border rounded-2xl shadow-2xl overflow-hidden">
         {/* Progress */}
         <div className="p-4 border-b">
-          <div className="flex items-center justify-between mb-2">
+          <div className="admin-toolbar flex flex-wrap items-center justify-between mb-2">
             <span className="text-sm font-medium text-muted-foreground">Passo {step} de 5</span>
             <button onClick={handleSkip} className="text-xs text-muted-foreground hover:text-foreground underline">
               Pular configuração

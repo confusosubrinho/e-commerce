@@ -32,7 +32,7 @@ export function FeedbackPreferencesDialog({
         {trigger ?? (
           <button
             type="button"
-            className="text-sm text-secondary-foreground/80 hover:text-primary transition-colors flex items-center gap-2 py-1"
+            className="min-h-11 text-sm text-secondary-foreground/80 hover:text-primary transition-colors flex items-center gap-2 py-1"
           >
             <Settings2 className="h-3.5 w-3.5" />
             Preferências

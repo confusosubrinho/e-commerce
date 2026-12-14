@@ -45,7 +45,7 @@ export default function SuperAdmin() {
         <CardContent className="space-y-4">
           {API_CATALOG.map((api) => (
             <div key={api.name} className="rounded-lg border p-4 space-y-2">
-              <div className="flex items-center justify-between gap-2">
+              <div className="admin-toolbar flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-semibold">{api.name}</h3>
                 {api.docs && (
                   <a

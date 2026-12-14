@@ -407,7 +407,7 @@ export default function BlogAdmin() {
                       <SeoCounter value={formData.excerpt} max={300} label="Resumo" />
                     </div>
                     <div>
-                      <div className="flex items-center justify-between">
+                      <div className="admin-toolbar flex flex-wrap items-center justify-between">
                         <Label>Conteúdo</Label>
                         <Button
                           type="button"
@@ -463,7 +463,7 @@ export default function BlogAdmin() {
                   {/* ─── Media Tab ─── */}
                   <TabsContent value="media" className="space-y-4 mt-4">
                     <div>
-                      <div className="flex items-center justify-between mb-1">
+                      <div className="admin-toolbar flex flex-wrap items-center justify-between mb-1">
                         <Label>Imagem Destacada</Label>
                         <span className="text-xs text-muted-foreground">Recomendado: {RECOMMENDED_IMAGE}</span>
                       </div>

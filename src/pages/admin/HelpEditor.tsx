@@ -103,7 +103,7 @@ export default function HelpEditor() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar flex flex-wrap items-center justify-between">
         <div>
           <h1 className="text-xl sm:text-3xl font-bold flex items-center gap-2">
             <HelpCircle className="h-6 w-6" />
@@ -129,7 +129,7 @@ export default function HelpEditor() {
       <div className="grid gap-3">
         {filtered.map(article => (
           <Card key={article.id} className="hover:shadow-sm transition-shadow">
-            <CardContent className="flex items-center justify-between py-4">
+            <CardContent className="admin-toolbar flex flex-wrap items-center justify-between py-4">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 mb-1">
                   <code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono">{article.key}</code>

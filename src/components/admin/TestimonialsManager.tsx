@@ -219,7 +219,7 @@ export function TestimonialsManager() {
       {/* Toggle + Config */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="admin-toolbar flex flex-wrap items-center justify-between">
             <CardTitle className="text-lg">Avaliações de Clientes</CardTitle>
             <div className="flex items-center gap-2">
               <Label className="text-sm text-muted-foreground">Exibir na home</Label>
@@ -275,7 +275,7 @@ export function TestimonialsManager() {
 
           {/* Resumo do Google Meu Negócio */}
           <div className="rounded-lg border p-4 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="admin-toolbar flex flex-wrap items-center justify-between">
               <div>
                 <Label className="text-sm font-medium">Resumo do Google Meu Negócio</Label>
                 <p className="text-xs text-muted-foreground">
@@ -334,7 +334,7 @@ export function TestimonialsManager() {
 
       {/* Testimonials list */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="admin-toolbar flex flex-wrap items-center justify-between">
           <h3 className="text-base font-semibold">Avaliações cadastradas</h3>
           <Dialog open={isDialogOpen} onOpenChange={(open) => { setIsDialogOpen(open); if (!open) resetForm(); }}>
             <DialogTrigger asChild>
@@ -404,7 +404,7 @@ export function TestimonialsManager() {
             {testimonials.map((item, index) => (
               <Card key={item.id} {...getDragProps(index)}>
                 <CardContent className="p-3">
-                  <div className="flex items-center gap-3">
+                  <div className="admin-record-row flex items-center gap-3">
                     <GripVertical className="h-4 w-4 text-muted-foreground cursor-grab flex-shrink-0" />
                     <div className="w-9 h-9 rounded-full bg-muted flex items-center justify-center text-sm font-semibold flex-shrink-0 overflow-hidden">
                       {item.photo_url ? (
@@ -429,7 +429,7 @@ export function TestimonialsManager() {
                       </div>
                     </div>
                     <p className="text-xs text-muted-foreground truncate max-w-[200px] hidden sm:block">{item.testimonial}</p>
-                    <div className="flex gap-1 flex-shrink-0">
+                    <div className="admin-record-actions flex gap-1 flex-shrink-0">
                       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(item)}><Pencil className="h-3.5 w-3.5" /></Button>
                       <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" disabled={deleteMutation.isPending} onClick={() => deleteMutation.mutate(item.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
                     </div>

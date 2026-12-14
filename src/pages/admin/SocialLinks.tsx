@@ -207,7 +207,7 @@ export default function SocialLinksPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar flex flex-wrap items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Redes Sociais</h1>
           <p className="text-muted-foreground text-sm">Gerencie os links de redes sociais exibidos no site.</p>

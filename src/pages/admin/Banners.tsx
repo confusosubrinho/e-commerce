@@ -326,7 +326,7 @@ export default function Banners() {
           {banners?.map((banner, index) => (
             <Card key={banner.id} className={!banner.is_active ? 'opacity-60' : ''} {...getDragProps(index)}>
               <CardContent className="p-3 sm:p-4">
-                <div className="flex items-center gap-3">
+                <div className="admin-record-row flex items-center gap-3">
                   <GripVertical className="h-5 w-5 text-muted-foreground cursor-grab flex-shrink-0" />
                   <div className="flex gap-2 flex-shrink-0">
                     <img src={banner.image_url} alt={banner.title || 'Banner'} className="h-14 sm:h-20 w-24 sm:w-36 object-cover rounded" />
@@ -344,9 +344,9 @@ export default function Banners() {
                       {!banner.show_on_desktop && !banner.show_on_mobile && <span className="text-[10px] text-destructive">Oculto</span>}
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 flex-shrink-0">
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(banner)}><Pencil className="h-4 w-4" /></Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => setBannerToDelete(banner.id)}><Trash2 className="h-4 w-4" /></Button>
+                  <div className="admin-record-actions flex items-center gap-1 flex-shrink-0">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Editar ${banner.title || 'banner'}`} onClick={() => handleEdit(banner)}><Pencil className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" aria-label={`Excluir ${banner.title || 'banner'}`} onClick={() => setBannerToDelete(banner.id)}><Trash2 className="h-4 w-4" /></Button>
                   </div>
                 </div>
               </CardContent>

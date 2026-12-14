@@ -23,8 +23,9 @@ Não foi aplicado em: links de navegação do menu, inputs, botões secundários
   - `mobile_feedback_sound_enabled`: `"true"` | `"false"` — som de clique opcional (padrão: `false`).
 
 - **UI**
-  - Footer (Ajuda) → "Preferências".
   - Menu mobile (Header) → "Preferências".
+- O item genérico “Preferências” foi removido do rodapé em 14/12/2026 por decisão da loja.
+  O botão “Preferências de cookies” permanece para gerenciar o consentimento.
   - No modal: toggle "Feedback tátil (mobile)" e "Som de feedback (opcional)".
 
 Se o sistema tiver **preferir menos movimento** ativado, vibração e animação de escala são desativados (apenas highlight leve em `Pressable`).
@@ -48,5 +49,5 @@ Se o sistema tiver **preferir menos movimento** ativado, vibração e animação
 - [ ] iPhone Safari: sem vibração; ao tocar nos mesmos botões → animação de pressão (scale 0.98).
 - [ ] Página de confirmação (obrigado / pedido confirmado): feedback `success` apenas 1 vez por sessão/pedido.
 - [ ] Erro de validação no checkout: feedback `error` (vibração padrão longo).
-- [ ] Footer ou menu mobile → Preferências: desligar "Feedback tátil" → novos toques não vibram/não animam; ligar som → clique discreto ao tocar.
+- [ ] Menu mobile → Preferências: desligar "Feedback tátil" → novos toques não vibram/não animam; ligar som → clique discreto ao tocar.
 - [ ] Com "reduzir movimento" ativado no SO: sem scale e sem vibração; opção de feedback tátil desabilitada no modal.

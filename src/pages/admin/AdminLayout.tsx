@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
+import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -44,7 +44,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { ScrollArea } from '@/components/ui/scroll-area';
 import logoFallback from '@/assets/logo.png';
 import { cn } from '@/lib/utils';
-import { useIsMobile } from '@/hooks/use-mobile';
+import { useAdminViewport } from '@/hooks/useAdminViewport';
+import { useElementCssHeight } from '@/hooks/useElementCssHeight';
 import { useStoreSettings } from '@/hooks/useStoreContent';
 import { useAdminRole } from '@/hooks/useAdminRole';
 import { useDarkMode } from '@/hooks/useDarkMode';
@@ -345,17 +346,17 @@ function MobileMenuSheet() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-9 w-9">
+        <Button variant="ghost" size="icon" className="h-11 w-11" aria-label="Abrir menu administrativo">
           <Menu className="h-5 w-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[280px] p-0 flex flex-col">
-        <SheetHeader className="p-4 border-b">
+      <SheetContent side="left" className="w-[min(20rem,100vw)] p-0 flex flex-col">
+        <SheetHeader className="shrink-0 p-4 pr-16 border-b">
           <SheetTitle className="flex items-center gap-2">
             <img src={logoSrc} alt={storeSettings?.store_name || 'Loja'} className="h-7 max-w-[140px] object-contain" />
           </SheetTitle>
         </SheetHeader>
-        <ScrollArea className="flex-1">
+        <ScrollArea className="min-h-0 flex-1">
           <nav className="py-2">
             {menuSections.map((section, sIdx) => (
               <div key={section.label}>
@@ -369,6 +370,7 @@ function MobileMenuSheet() {
                       <div key={item.title}>
                         <button
                           onClick={() => toggleGroup(item.title)}
+                          aria-expanded={openGroups.includes(item.title)}
                           className={cn(
                             "flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm transition-colors",
                             isGroupActive(item.children)
@@ -392,7 +394,7 @@ function MobileMenuSheet() {
                                 key={child.url}
                                 to={child.url}
                                 className={cn(
-                                  "block px-3 py-2 rounded-md text-sm transition-colors",
+                                  "flex min-h-11 items-center px-3 py-2 rounded-md text-sm transition-colors",
                                   isActiveRoute(child.url)
                                     ? "bg-primary/10 text-primary font-medium"
                                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -409,7 +411,7 @@ function MobileMenuSheet() {
                         key={item.title}
                         to={item.url!}
                         className={cn(
-                          "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors",
+                          "flex min-h-11 items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors",
                           isActiveRoute(item.url)
                             ? "bg-primary/10 text-primary font-medium"
                             : "text-foreground hover:bg-muted"
@@ -425,7 +427,7 @@ function MobileMenuSheet() {
             ))}
           </nav>
         </ScrollArea>
-        <div className="border-t">
+        <div className="shrink-0 border-t pb-[env(safe-area-inset-bottom)]">
           <div className="p-3">
             <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground" asChild>
               <Link to="/" target="_blank">
@@ -448,9 +450,11 @@ function MobileMenuSheet() {
 // Mobile bottom tab bar
 function MobileBottomBar() {
   const location = useLocation();
+  const barRef = useRef<HTMLElement>(null);
+  useElementCssHeight(barRef, '--admin-bottom-bar-height');
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t safe-area-pb">
+    <nav ref={barRef} aria-label="Navegação rápida do painel" className="fixed bottom-0 left-0 right-0 z-40 bg-background border-t safe-area-pb">
       <div className="flex items-center justify-around h-14">
         {mobileTabItems.map((item) => {
           const isActive = location.pathname === item.url;
@@ -458,13 +462,14 @@ function MobileBottomBar() {
             <Link
               key={item.url}
               to={item.url}
+              aria-current={isActive ? 'page' : undefined}
               className={cn(
                 "flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-colors",
                 isActive ? "text-primary" : "text-muted-foreground"
               )}
             >
               <item.icon className={cn("h-5 w-5", isActive && "stroke-[2.5]")} />
-              <span className="text-[10px] font-medium">{item.title}</span>
+              <span className="text-xs font-medium">{item.title}</span>
             </Link>
           );
         })}
@@ -489,7 +494,7 @@ const ADMIN_SESSION_TIMEOUT_MS = 2 * 60 * 60 * 1000;
 
 function DarkModeToggle({ isDark, toggle }: { isDark: boolean; toggle: () => void }) {
   return (
-    <Button variant="ghost" size="icon" onClick={toggle} className="h-8 w-8">
+    <Button variant="ghost" size="icon" onClick={toggle} className="h-11 w-11" aria-label={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}>
       {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </Button>
   );
@@ -508,11 +513,18 @@ function SearchButton({ onClick }: { onClick: () => void }) {
 export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
-  const isMobile = useIsMobile();
+  const isMobile = useAdminViewport();
   const onSessionExpired = useAdminAuthProviderValue();
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [showWizard, setShowWizard] = useState(false);
   const { isDark, toggle: toggleDark } = useDarkMode();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.classList.contains('dark');
+    root.classList.toggle('dark', isDark);
+    return () => root.classList.toggle('dark', previous);
+  }, [isDark]);
 
   const { data: setupData } = useQuery({
     queryKey: ['store-setup'],
@@ -617,20 +629,19 @@ export default function AdminLayout() {
         <div className={isDark ? 'dark' : ''}>
           {wizardOverlay}
           <GlobalSearch />
-          <div className="min-h-screen flex flex-col bg-background text-foreground font-site">
-            <header className="sticky top-0 z-40 h-12 border-b bg-background flex items-center px-3 gap-2">
+          <div className="min-h-screen min-w-0 flex flex-col bg-background text-foreground font-site">
+            <header className="sticky top-0 z-40 min-h-14 border-b bg-background flex items-center px-2 gap-1">
               <MobileMenuSheet />
-              <h1 className="text-sm font-semibold flex-1 truncate">{getPageTitle(location.pathname)}</h1>
+              <h1 className="min-w-0 text-sm font-semibold flex-1 truncate">{getPageTitle(location.pathname)}</h1>
               <DarkModeToggle isDark={isDark} toggle={toggleDark} />
               <PublishSiteButton compact />
-              <Button variant="ghost" size="sm" className="h-8 px-2 text-xs" asChild>
-                <Link to="/" target="_blank">
-                  <Store className="h-3.5 w-3.5 mr-1" />
-                  Loja
+              <Button variant="ghost" size="icon" className="h-11 w-11" asChild>
+                <Link to="/" target="_blank" aria-label="Abrir loja em nova aba">
+                  <Store className="h-4 w-4" />
                 </Link>
               </Button>
             </header>
-            <main className="flex-1 p-3 pb-20 overflow-x-hidden">
+            <main className="admin-main min-w-0 flex-1 p-3 pb-[calc(var(--admin-bottom-bar-height,3.5rem)+1rem)]">
               <Outlet />
             </main>
             <MobileBottomBar />
@@ -646,11 +657,11 @@ export default function AdminLayout() {
       <div className={isDark ? 'dark' : ''}>
         {wizardOverlay}
         <GlobalSearch />
-        <SidebarProvider>
-          <div className="min-h-screen flex w-full bg-background text-foreground font-site">
+        <SidebarProvider className="min-w-0">
+          <div className="min-h-screen min-w-0 flex w-full bg-background text-foreground font-site">
             <AdminSidebar />
-            <div className="flex-1 flex flex-col">
-              <header className="h-14 border-b bg-background flex items-center px-4 gap-4">
+            <div className="min-w-0 flex-1 flex flex-col">
+              <header className="sticky top-0 z-40 min-h-14 border-b bg-background flex items-center px-4 gap-4">
                 <SidebarTrigger />
                 <SearchButton onClick={() => {
                   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
@@ -662,7 +673,7 @@ export default function AdminLayout() {
                   <Link to="/" target="_blank">Ver Loja</Link>
                 </Button>
               </header>
-              <main className="flex-1 p-6 bg-background overflow-auto">
+              <main className="admin-main min-w-0 flex-1 p-6 bg-background">
                 <Outlet />
               </main>
             </div>

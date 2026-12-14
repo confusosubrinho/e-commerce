@@ -1,0 +1,117 @@
+/* Scoped to the admin, including Radix portals; storefront controls keep their sizing. */
+.admin-mode .admin-main,
+.admin-mode .admin-main :where(.flex, .grid) > *,
+.admin-mode [role="tabpanel"],
+.admin-mode [data-slot="table-scroll"] {
+  min-width: 0;
+}
+
+.admin-mode [data-slot="button"],
+.admin-mode button:not([role="switch"]):not([role="checkbox"]):not([role="slider"]) {
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+
+.admin-mode [data-slot="button"] {
+  height: auto;
+  white-space: normal;
+}
+
+.admin-mode [data-size="icon"],
+.admin-mode button:has(> svg:only-child) {
+  min-width: 2.75rem;
+  flex-shrink: 0;
+}
+
+.admin-mode :where(input, textarea, select) {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 1rem;
+}
+
+.admin-mode input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.admin-mode [role="combobox"] {
+  min-height: 2.75rem;
+}
+
+.admin-mode input[type="file"]:not(.hidden):not([hidden]) {
+  display: block;
+  width: 100%;
+}
+
+.admin-mode input[type="color"] {
+  min-width: 2.75rem;
+  flex-shrink: 0;
+}
+
+.admin-mode [role="switch"] {
+  position: relative;
+}
+
+.admin-mode [role="switch"]::before {
+  content: '';
+  position: absolute;
+  inset: -0.6875rem 0;
+}
+
+.admin-mode [role="tablist"] {
+  display: flex;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.25rem;
+}
+
+.admin-mode [role="tab"] {
+  white-space: normal;
+  text-align: center;
+}
+
+.admin-mode [data-slot="dialog-content"],
+.admin-mode [data-slot="alert-dialog-content"] {
+  width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.admin-mode [data-slot="dialog-content"] > header,
+.admin-mode [data-slot="dialog-header"] {
+  padding-right: 1.5rem;
+}
+
+.admin-mode .admin-main :where(h1, h2, h3, p, label) {
+  overflow-wrap: anywhere;
+}
+
+.admin-mode .admin-main [data-slot="table-scroll"] {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+
+.admin-mode .admin-toolbar,
+.admin-mode .admin-record-row {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 639px) {
+  .admin-mode .admin-toolbar {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .admin-mode .admin-record-actions {
+    flex-basis: 100%;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  .admin-mode [data-slot="dialog-content"],
+  .admin-mode [data-slot="alert-dialog-content"] {
+    padding: 1rem;
+  }
+}

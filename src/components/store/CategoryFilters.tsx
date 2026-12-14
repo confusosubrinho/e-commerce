@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { ChevronDown, X, SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -10,6 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  SheetClose,
 } from '@/components/ui/sheet';
 import {
   Collapsible,
@@ -66,6 +67,7 @@ export function CategoryFilters({
   onSizeClick,
 }: CategoryFiltersProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const filterId = useId();
 
 
   const handleSizeToggle = (size: string) => {
@@ -109,7 +111,7 @@ export function CategoryFilters({
     <div className="space-y-6">
       {/* Price Range */}
       <Collapsible defaultOpen>
-        <CollapsibleTrigger className="flex items-center justify-between w-full py-2 font-medium">
+        <CollapsibleTrigger className="flex min-h-11 items-center justify-between w-full py-2 font-medium">
           Preço
           <ChevronDown className="h-4 w-4" />
         </CollapsibleTrigger>
@@ -134,7 +136,7 @@ export function CategoryFilters({
       {/* Sizes */}
       {availableSizes.length > 0 && (
         <Collapsible defaultOpen>
-          <CollapsibleTrigger className="flex items-center justify-between w-full py-2 font-medium">
+          <CollapsibleTrigger className="flex min-h-11 items-center justify-between w-full py-2 font-medium">
             Tamanho
             <ChevronDown className="h-4 w-4" />
           </CollapsibleTrigger>
@@ -144,7 +146,7 @@ export function CategoryFilters({
                 <button
                   key={size}
                   onClick={() => handleSizeToggle(size)}
-                  className={`w-10 h-10 rounded-lg border text-sm font-medium transition-colors ${
+                  className={`w-11 h-11 rounded-lg border text-sm font-medium transition-colors ${
                     filters.sizes.includes(size)
                       ? 'bg-primary text-primary-foreground border-primary'
                       : 'border-border hover:border-primary'
@@ -161,7 +163,7 @@ export function CategoryFilters({
       {/* Colors */}
       {availableColors.length > 0 && (
         <Collapsible defaultOpen>
-          <CollapsibleTrigger className="flex items-center justify-between w-full py-2 font-medium">
+          <CollapsibleTrigger className="flex min-h-11 items-center justify-between w-full py-2 font-medium">
             Cor
             <ChevronDown className="h-4 w-4" />
           </CollapsibleTrigger>
@@ -171,7 +173,7 @@ export function CategoryFilters({
                 <button
                   key={name}
                   onClick={() => handleColorToggle(name)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm transition-colors ${
+                  className={`flex min-h-11 items-center gap-2 px-3 py-2 rounded-lg border text-sm transition-colors ${
                     filters.colors.includes(name)
                       ? 'bg-primary text-primary-foreground border-primary'
                       : 'border-border hover:border-primary'
@@ -193,31 +195,31 @@ export function CategoryFilters({
 
       {/* Promotions */}
       <Collapsible defaultOpen>
-        <CollapsibleTrigger className="flex items-center justify-between w-full py-2 font-medium">
+        <CollapsibleTrigger className="flex min-h-11 items-center justify-between w-full py-2 font-medium">
           Promoções
           <ChevronDown className="h-4 w-4" />
         </CollapsibleTrigger>
         <CollapsibleContent className="pt-4 space-y-3">
-          <div className="flex items-center gap-2">
+          <label htmlFor={`${filterId}-on-sale`} className="flex min-h-11 cursor-pointer items-center gap-2">
             <Checkbox
-              id="on-sale"
+              id={`${filterId}-on-sale`}
               checked={filters.onSale}
               onCheckedChange={(checked) => onFiltersChange({ ...filters, onSale: checked as boolean })}
             />
-            <label htmlFor="on-sale" className="text-sm cursor-pointer">
+            <span className="text-sm">
               Em promoção
-            </label>
-          </div>
-          <div className="flex items-center gap-2">
+            </span>
+          </label>
+          <label htmlFor={`${filterId}-is-new`} className="flex min-h-11 cursor-pointer items-center gap-2">
             <Checkbox
-              id="is-new"
+              id={`${filterId}-is-new`}
               checked={filters.isNew}
               onCheckedChange={(checked) => onFiltersChange({ ...filters, isNew: checked as boolean })}
             />
-            <label htmlFor="is-new" className="text-sm cursor-pointer">
+            <span className="text-sm">
               Lançamentos
-            </label>
-          </div>
+            </span>
+          </label>
         </CollapsibleContent>
       </Collapsible>
 
@@ -242,7 +244,7 @@ export function CategoryFilters({
         {/* Mobile filter button */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" className="lg:hidden" size="sm">
+              <Button variant="outline" className="lg:hidden min-h-11" size="sm">
               <SlidersHorizontal className="h-4 w-4 mr-2" />
               Filtros
               {hasActiveFilters && (
@@ -252,12 +254,17 @@ export function CategoryFilters({
               )}
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-80">
-            <SheetHeader>
+          <SheetContent side="left" className="flex w-[min(22rem,100vw)] flex-col p-0">
+            <SheetHeader className="shrink-0 border-b p-4 pr-16">
               <SheetTitle>Filtros</SheetTitle>
             </SheetHeader>
-            <div className="mt-6">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
               <FilterContent />
+            </div>
+            <div className="shrink-0 border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <SheetClose asChild>
+                <Button className="w-full min-h-11">Ver {productCount} produtos</Button>
+              </SheetClose>
             </div>
           </SheetContent>
         </Sheet>
@@ -268,7 +275,7 @@ export function CategoryFilters({
         value={filters.sortBy}
         onValueChange={(value) => onFiltersChange({ ...filters, sortBy: value })}
       >
-        <SelectTrigger className="w-[180px]">
+        <SelectTrigger className="min-h-11 w-[min(180px,55vw)]" aria-label="Ordenar produtos">
           <SelectValue placeholder="Ordenar por" />
         </SelectTrigger>
         <SelectContent>

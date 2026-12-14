@@ -29,21 +29,21 @@ const Cart = () => {
             </Button>
           </div>
         ) : (
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="md:col-span-2 space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="min-w-0 lg:col-span-2 space-y-3">
               {items.map((item) => (
                 <div
                   key={item.variantId}
-                  className="flex gap-4 p-3 border rounded-lg bg-background"
+                  className="grid grid-cols-[4rem_minmax(0,1fr)_2.75rem] sm:grid-cols-[6rem_minmax(0,1fr)_2.75rem] gap-2 sm:gap-4 p-3 border rounded-lg bg-background"
                 >
                   {item.product.image ? (
                     <img
                       src={resolveImageUrl(item.product.image.url, { width: 192 })}
                       alt={item.product.title}
-                      className="w-24 h-24 object-cover rounded-lg flex-shrink-0"
+                      className="w-16 h-16 sm:w-24 sm:h-24 object-cover rounded-lg"
                     />
                   ) : (
-                    <div className="w-24 h-24 rounded-lg bg-muted flex-shrink-0" />
+                    <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-lg bg-muted" />
                   )}
                   <div className="flex-1 min-w-0">
                     <Link
@@ -57,27 +57,29 @@ const Cart = () => {
                         {item.selectedOptions.map((o) => o.value).join(' · ')}
                       </p>
                     )}
-                    <div className="flex items-center justify-between mt-3">
-                      <div className="flex items-center border rounded-lg">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
+                      <div className="flex shrink-0 items-center border rounded-lg">
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8"
+                          className="h-11 w-11"
+                          aria-label={`Diminuir quantidade de ${item.product.title}`}
                           onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
                         >
                           <Minus className="h-3 w-3" />
                         </Button>
-                        <span className="w-8 text-center text-sm">{item.quantity}</span>
+                        <span className="min-w-6 text-center text-sm">{item.quantity}</span>
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8"
+                          className="h-11 w-11"
+                          aria-label={`Aumentar quantidade de ${item.product.title}`}
                           onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
                         >
                           <Plus className="h-3 w-3" />
                         </Button>
                       </div>
-                      <p className="font-bold">
+                      <p className="font-bold break-words">
                         {formatCurrency(parseFloat(item.price.amount) * item.quantity)}
                       </p>
                     </div>
@@ -85,9 +87,9 @@ const Cart = () => {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="text-muted-foreground hover:text-destructive self-start"
+                    className="h-11 w-11 text-muted-foreground hover:text-destructive self-start"
                     onClick={() => removeItem(item.variantId)}
-                    aria-label="Remover"
+                    aria-label={`Remover ${item.product.title}`}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -98,7 +100,7 @@ const Cart = () => {
               </div>
             </div>
 
-            <aside className="space-y-3 p-4 border rounded-lg bg-background h-fit sticky top-24">
+            <aside className="min-w-0 space-y-3 p-4 border rounded-lg bg-background h-fit lg:sticky lg:top-[calc(var(--store-header-height,10rem)+1rem)]">
               <h2 className="font-semibold">Resumo</h2>
               <div className="flex justify-between text-base font-bold pt-2 border-t">
                 <span>Total</span>
@@ -106,7 +108,7 @@ const Cart = () => {
               </div>
               <Button
                 onClick={handleCheckout}
-                className="w-full"
+                className="w-full min-h-11 h-auto py-3 whitespace-normal"
                 disabled={isLoading || isSyncing || isRedirecting || items.length === 0}
               >
                 {isLoading || isSyncing || isRedirecting ? (
@@ -118,7 +120,7 @@ const Cart = () => {
                 )}
               </Button>
               {checkoutError && <p role="alert" className="text-sm text-destructive">{checkoutError}</p>}
-              <p className="text-[11px] text-muted-foreground text-center">
+              <p className="text-xs text-muted-foreground text-center">
                 Frete e cupons são calculados no checkout seguro.
               </p>
             </aside>

@@ -48,7 +48,8 @@ export function PublishSiteButton({ compact = false }: { compact?: boolean }) {
       onClick={publish}
       disabled={busy}
       title="Envia o conteúdo configurado no admin para o site"
-      className={compact ? 'h-8 px-2 text-xs' : undefined}
+      aria-label={LABELS[status]}
+      className={compact ? 'h-11 w-11 p-0' : 'min-h-11'}
     >
       <Icon className={`h-3.5 w-3.5 ${compact ? '' : 'mr-1.5'} ${busy ? 'animate-spin' : ''}`} />
       {!compact && LABELS[status]}

@@ -93,7 +93,7 @@ export default function RestockRequests() {
           </article>;
         })}
       </div>
-      <div className="flex items-center justify-between gap-2"><Button variant="outline" disabled={page === 0 || requests.isFetching} onClick={() => setPage((p) => p - 1)}>Anterior</Button><span className="text-sm">Página {page + 1} de {Math.max(1, Math.ceil(requests.data.count / PAGE_SIZE))}</span><Button variant="outline" disabled={(page + 1) * PAGE_SIZE >= requests.data.count || requests.isFetching} onClick={() => setPage((p) => p + 1)}>Próxima</Button></div>
+      <div className="admin-toolbar flex flex-wrap items-center justify-between gap-2"><Button variant="outline" disabled={page === 0 || requests.isFetching} onClick={() => setPage((p) => p - 1)}>Anterior</Button><span className="text-sm">Página {page + 1} de {Math.max(1, Math.ceil(requests.data.count / PAGE_SIZE))}</span><Button variant="outline" disabled={(page + 1) * PAGE_SIZE >= requests.data.count || requests.isFetching} onClick={() => setPage((p) => p + 1)}>Próxima</Button></div>
     </>}
   </div>;
 }

@@ -80,8 +80,8 @@ function SectionConfigSheet({
 
   return (
     <Sheet open={open} onOpenChange={(o) => { if (!o) onClose(); }}>
-      <SheetContent className="w-full sm:max-w-md">
-        <SheetHeader>
+      <SheetContent className="w-full sm:max-w-md overflow-y-auto overscroll-contain">
+        <SheetHeader className="pr-8">
           <SheetTitle className="flex items-center gap-2">
             {SECTION_META[section.section_type]?.icon}
             {section.label}
@@ -385,7 +385,7 @@ export function HomePageBuilder() {
                 {...getDragProps(index)}
               >
                 <CardContent className="p-3">
-                  <div className="flex items-center gap-2 sm:gap-3">
+                  <div className="admin-record-row flex items-center gap-2 sm:gap-3">
                     <GripVertical className="h-4 w-4 text-muted-foreground cursor-grab flex-shrink-0" />
 
                     {/* Order number */}
@@ -418,7 +418,9 @@ export function HomePageBuilder() {
                     </div>
 
                     {/* Toggle */}
+                    <div className="admin-record-actions ml-auto flex shrink-0 items-center gap-2">
                     <Switch
+                      aria-label={`Ativar ${section.label}`}
                       checked={section.is_active}
                       onCheckedChange={(checked) => toggleMutation.mutate({ id: section.id, is_active: checked })}
                       className="flex-shrink-0"
@@ -430,6 +432,7 @@ export function HomePageBuilder() {
                       size="icon"
                       className="h-8 w-8 flex-shrink-0"
                       onClick={() => setConfigSection(section)}
+                      aria-label={`Configurar ${section.label}`}
                     >
                       <Settings className="h-3.5 w-3.5" />
                     </Button>
@@ -440,6 +443,7 @@ export function HomePageBuilder() {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 text-destructive flex-shrink-0"
+                        aria-label={`Excluir ${section.label}`}
                         onClick={() => {
                           if (confirm('Excluir esta seção?')) {
                             deleteMutation.mutate(section.id);
@@ -449,6 +453,7 @@ export function HomePageBuilder() {
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     )}
+                    </div>
                   </div>
                 </CardContent>
               </Card>

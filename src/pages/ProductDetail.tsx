@@ -206,9 +206,9 @@ const ProductDetail = () => {
       </div>
 
 
-      <div className="container-custom pb-12 grid md:grid-cols-2 gap-8">
+      <div className="container-custom pb-12 grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Galeria */}
-        <div>
+        <div className="min-w-0">
           <div className="aspect-square rounded-lg overflow-hidden bg-muted">
             {activeImage ? (
               <img
@@ -225,7 +225,7 @@ const ProductDetail = () => {
             )}
           </div>
           {images.length > 1 && (
-            <div className="flex gap-2 mt-3 overflow-x-auto">
+            <div className="flex max-w-full gap-2 mt-3 overflow-x-auto pb-1">
               {images.map((img, i) => (
                 <button
                   key={img.url}
@@ -244,10 +244,10 @@ const ProductDetail = () => {
         </div>
 
         {/* Info + opções */}
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <div>
             <p className="text-xs text-muted-foreground uppercase tracking-wide">{brandName}</p>
-            <h1 className="text-2xl md:text-3xl font-bold mt-1">{product.title}</h1>
+            <h1 className="text-2xl md:text-3xl font-bold mt-1 break-words">{product.title}</h1>
           </div>
 
           <div className="space-y-1">
@@ -301,7 +301,7 @@ const ProductDetail = () => {
                           }
                           title={available ? val : `${val} — esgotado`}
                           aria-label={available ? val : `${val} esgotado`}
-                          className={`relative min-w-[44px] px-3 h-10 rounded-md border text-sm transition-colors ${
+                          className={`relative min-w-[44px] px-3 min-h-11 rounded-md border text-sm transition-colors ${
                             isActive
                               ? 'bg-primary text-primary-foreground border-primary'
                               : available
@@ -343,7 +343,7 @@ const ProductDetail = () => {
           </div>
 
           {product.descriptionHtml && (
-            <div className="prose prose-sm max-w-none pt-4 border-t">
+            <div className="prose prose-sm max-w-none break-words pt-4 border-t [overflow-wrap:anywhere]">
               <h2 className="text-base font-semibold mb-2">Descrição</h2>
               <div
                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.descriptionHtml) }}

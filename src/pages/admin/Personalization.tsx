@@ -298,7 +298,7 @@ function InstagramVideosSection() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar flex flex-wrap items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold">Vídeos Inspire-se</h3>
           <p className="text-sm text-muted-foreground">Vídeos exibidos na seção "Inspire-se" da home. Use MP4 (H.264), até 30MB.</p>
@@ -394,7 +394,7 @@ function InstagramVideosSection() {
           {videos?.map((video) => (
             <Card key={video.id} className={video.is_active === false ? 'opacity-60' : ''}>
               <CardContent className="p-3">
-                <div className="flex items-center gap-3">
+                <div className="admin-record-row flex items-center gap-3">
                   <GripVertical className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                   <div className="flex-shrink-0 w-16 h-20 bg-muted rounded overflow-hidden">
                     {video.thumbnail_url && !failedListThumbIds[video.id] ? (
@@ -412,7 +412,7 @@ function InstagramVideosSection() {
                     <p className="font-medium text-sm truncate">{video.username ? `@${video.username}` : 'Sem username'}</p>
                     <p className="text-xs text-muted-foreground truncate">{video.product_handle ? `Produto: ${productTitleByHandle.get(video.product_handle) ?? video.product_handle}` : video.video_url}</p>
                   </div>
-                  <div className="flex gap-1 flex-shrink-0">
+                  <div className="admin-record-actions flex gap-1 flex-shrink-0">
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(video)}><Pencil className="h-3.5 w-3.5" /></Button>
                     <AlertDialog>
                       <AlertDialogTrigger asChild>

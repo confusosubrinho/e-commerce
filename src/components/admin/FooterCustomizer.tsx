@@ -123,7 +123,7 @@ function PaymentMethodsSection() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar flex flex-wrap items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold">Formas de Pagamento</h3>
           <p className="text-sm text-muted-foreground">Logos exibidos no rodapé da loja</p>
@@ -163,7 +163,7 @@ function PaymentMethodsSection() {
           {items.map((item, index) => (
             <Card key={item.id} className={!item.is_active ? 'opacity-50' : ''} {...getDragProps(index)}>
               <CardContent className="p-3">
-                <div className="flex items-center gap-3">
+                <div className="admin-record-row flex items-center gap-3">
                   <GripVertical className="h-4 w-4 text-muted-foreground cursor-grab flex-shrink-0" />
                   {item.image_url ? (
                     <img src={item.image_url} alt={item.name} className="h-8 w-12 object-contain flex-shrink-0 rounded bg-muted p-1" />
@@ -173,7 +173,7 @@ function PaymentMethodsSection() {
                     </div>
                   )}
                   <span className="flex-1 text-sm font-medium truncate">{item.name}</span>
-                  <div className="flex gap-1 flex-shrink-0">
+                  <div className="admin-record-actions flex gap-1 flex-shrink-0">
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => edit(item)}><Pencil className="h-3.5 w-3.5" /></Button>
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => del.mutate(item.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
                   </div>
@@ -294,7 +294,7 @@ function SecuritySealsSection() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar flex flex-wrap items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold">Selos de Segurança</h3>
           <p className="text-sm text-muted-foreground">Selos exibidos no rodapé. Use imagem/SVG ou código HTML.</p>
@@ -338,7 +338,7 @@ function SecuritySealsSection() {
           {items.map((item, index) => (
             <Card key={item.id} className={!item.is_active ? 'opacity-50' : ''} {...getDragProps(index)}>
               <CardContent className="p-3">
-                <div className="flex items-center gap-3">
+                <div className="admin-record-row flex items-center gap-3">
                   <GripVertical className="h-4 w-4 text-muted-foreground cursor-grab flex-shrink-0" />
                   {item.image_url ? (
                     <img src={item.image_url} alt={item.title || ''} className="h-8 w-12 object-contain flex-shrink-0 rounded bg-muted p-1" />
@@ -351,7 +351,7 @@ function SecuritySealsSection() {
                     <p className="text-sm font-medium truncate">{item.title || (item.html_code ? 'HTML personalizado' : 'Sem título')}</p>
                     {item.link_url && <p className="text-xs text-primary truncate">{item.link_url}</p>}
                   </div>
-                  <div className="flex gap-1 flex-shrink-0">
+                  <div className="admin-record-actions flex gap-1 flex-shrink-0">
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => edit(item)}><Pencil className="h-3.5 w-3.5" /></Button>
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => del.mutate(item.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
                   </div>

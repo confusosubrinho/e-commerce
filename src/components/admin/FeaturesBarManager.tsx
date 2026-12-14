@@ -141,7 +141,7 @@ export function FeaturesBarManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar flex flex-wrap items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold">Barra de Recursos</h3>
           <p className="text-sm text-muted-foreground">Ícones exibidos abaixo do carrossel principal (Parcelamento, Envios, etc.)</p>
@@ -183,7 +183,7 @@ export function FeaturesBarManager() {
           {items.map((item, index) => (
             <Card key={item.id} className={!item.is_active ? 'opacity-50' : ''} {...getDragProps(index)}>
               <CardContent className="p-3">
-                <div className="flex items-center gap-3">
+                <div className="admin-record-row flex items-center gap-3">
                   <GripVertical className="h-4 w-4 text-muted-foreground cursor-grab flex-shrink-0" />
                   {item.icon_url ? (
                     <img src={item.icon_url} alt="" className="h-8 w-8 object-contain flex-shrink-0 rounded bg-muted p-1" />
@@ -194,7 +194,7 @@ export function FeaturesBarManager() {
                     <p className="font-medium text-sm truncate">{item.title}</p>
                     <p className="text-xs text-muted-foreground truncate">{item.subtitle}</p>
                   </div>
-                  <div className="flex gap-1 flex-shrink-0">
+                  <div className="admin-record-actions flex gap-1 flex-shrink-0">
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(item)}><Pencil className="h-3.5 w-3.5" /></Button>
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" disabled={deleteMutation.isPending} onClick={() => deleteMutation.mutate(item.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
                   </div>

@@ -16,6 +16,7 @@ import { SearchPreview } from './SearchPreview';
 import { prefetchCategoryPage, prefetchSearchPage, prefetchCartPage, prefetchCheckoutStartPage } from '@/lib/prefetch';
 import { FeedbackPreferencesDialog } from './FeedbackPreferencesDialog';
 import { resolveImageUrl } from '@/lib/imageUrl';
+import { useElementCssHeight } from '@/hooks/useElementCssHeight';
 
 const ICON_MAP: Record<string, React.ComponentType<any>> = {
   Percent, Star, Sparkles, Heart, Gift, Tag, Flame, Zap, Crown, ShoppingBag,
@@ -30,6 +31,7 @@ function useDropdown() {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleEnter = useCallback(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setOpen(true);
   }, []);
@@ -47,10 +49,21 @@ function useDropdown() {
     return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
   }, []);
 
-  return { open, handleEnter, handleLeave, close };
+  const activate = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (event.detail === 0 || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setOpen((value) => !value);
+    } else {
+      setOpen(true);
+    }
+  };
+
+  return { open, handleEnter, handleLeave, close, activate };
 }
 
 export function Header() {
+  const headerRef = useRef<HTMLElement>(null);
+  useElementCssHeight(headerRef, '--store-header-height');
   const navigate = useNavigate();
   const { data: collectionEdges } = useShopifyCollections({ first: 30, productsPerCollection: 4 });
   const collections = collectionEdges?.map((edge) => edge.node) ?? [];
@@ -126,7 +139,7 @@ export function Header() {
 
 
   return (
-    <header className="sticky top-0 z-50 bg-background shadow-sm">
+    <header ref={headerRef} className="sticky top-0 z-50 bg-background shadow-sm">
       {/* Top bar - Promo */}
       <div className="bg-primary text-primary-foreground text-xs sm:text-sm py-1.5 sm:py-2">
         <div className="container-custom flex items-center justify-center">
@@ -145,18 +158,19 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="md:hidden flex-shrink-0"
+                  className="xl:hidden h-11 w-11 flex-shrink-0"
+                  aria-label="Abrir menu de navegação"
                 >
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-[300px] p-0 flex flex-col">
-                <SheetHeader className="p-4 border-b">
+                <SheetHeader className="p-4 pr-16 shrink-0 border-b">
                   <SheetTitle className="flex items-center gap-2">
                     <img key={logo} src={logo} alt="Vanessa Lima Shoes" className="h-8 w-auto object-contain" decoding="async" />
                   </SheetTitle>
                 </SheetHeader>
-                <div className="flex-1 overflow-y-auto py-2">
+                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2">
                   <div className="space-y-0.5 px-2">
                     {orderedCollections.map((category) => (
                       <Link
@@ -216,7 +230,7 @@ export function Header() {
                     />
                   </div>
                 </div>
-                <div className="border-t p-4">
+                <div className="shrink-0 border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
                   {headerSettings?.contact_whatsapp && (
                     <a
                       href={`https://wa.me/${getWhatsAppNumber(headerSettings.contact_whatsapp as string)}`}
@@ -234,42 +248,54 @@ export function Header() {
 
             {/* Logo */}
             <Link to="/" className="flex-shrink-0">
-              <img key={logo} src={logo} alt="Vanessa Lima Shoes" className="h-10 md:h-12 w-auto object-contain" decoding="async" />
+              <img key={logo} src={logo} alt="Vanessa Lima Shoes" className="h-10 xl:h-12 w-auto object-contain" decoding="async" />
             </Link>
           </div>
 
           {/* CENTER ZONE: Search (desktop) */}
-          <div className="hidden md:flex flex-1 justify-center max-w-xl mx-auto">
+          <div className="hidden xl:flex flex-1 justify-center max-w-xl mx-auto">
             <SearchPreview onSearch={handleSearch} onFocus={prefetchSearchPage} className="w-full" />
           </div>
 
           {/* RIGHT ZONE: Icons */}
-          <div className="flex items-center gap-1 sm:gap-2 md:gap-3 flex-shrink-0 ml-auto">
-            <Link to="/favoritos" className="hidden md:flex items-center justify-center w-10 h-10 hover:text-primary transition-colors rounded-full hover:bg-muted" title="Favoritos">
+          <div className="flex items-center gap-1 sm:gap-2 xl:gap-3 flex-shrink-0 ml-auto">
+            <Link to="/favoritos" className="hidden xl:flex items-center justify-center w-11 h-11 hover:text-primary transition-colors rounded-full hover:bg-muted" title="Favoritos">
               <Heart className="h-5 w-5" />
             </Link>
 
             {/* Atendimento dropdown with delay */}
             <div
-              className="hidden md:flex relative"
+              className="hidden xl:flex relative"
               onMouseEnter={atendimentoDD.handleEnter}
               onMouseLeave={atendimentoDD.handleLeave}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) atendimentoDD.close();
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  atendimentoDD.close();
+                  event.currentTarget.querySelector('button')?.focus();
+                }
+              }}
             >
-              <Link
-                to="/atendimento"
-                className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors px-2 py-1.5 rounded-md hover:bg-muted"
+              <button
+                type="button"
+                aria-expanded={atendimentoDD.open}
+                aria-controls={atendimentoDD.open ? 'header-help-links' : undefined}
+                onClick={atendimentoDD.activate}
+                className="flex min-h-11 items-center gap-1.5 text-sm hover:text-primary transition-colors px-2 rounded-md hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <HelpCircle className="h-5 w-5" />
                 <span className="font-medium hidden lg:inline">Ajuda</span>
                 <ChevronDown className="h-3 w-3" />
-              </Link>
+              </button>
               {atendimentoDD.open && (
                 <div
                   className="absolute top-full right-0 pt-1 z-50"
                   onMouseEnter={atendimentoDD.handleEnter}
                   onMouseLeave={atendimentoDD.handleLeave}
                 >
-                  <div className="bg-background border rounded-lg shadow-xl py-2 w-52 animate-fade-in">
+                  <div id="header-help-links" className="bg-background border rounded-lg shadow-xl py-2 w-52 animate-fade-in">
                     <Link to="/rastreio" className="block px-4 py-2.5 text-sm hover:bg-muted transition-colors" onClick={atendimentoDD.close}>
                       📦 Rastrear Pedido
                     </Link>
@@ -284,13 +310,13 @@ export function Header() {
               )}
             </div>
 
-            <a href={SHOPIFY_ACCOUNT_URL} className="hidden md:flex items-center gap-1.5 text-sm hover:text-primary transition-colors px-2 py-1.5 rounded-md hover:bg-muted" title="Minha Conta">
+            <a href={SHOPIFY_ACCOUNT_URL} className="hidden xl:flex min-h-11 items-center gap-1.5 text-sm hover:text-primary transition-colors px-2 rounded-md hover:bg-muted" title="Minha Conta">
               <User className="h-5 w-5" />
               <span className="font-medium hidden lg:inline">Conta</span>
             </a>
 
             {/* Mobile icons */}
-            <a href={SHOPIFY_ACCOUNT_URL} className="md:hidden flex items-center justify-center w-10 h-10 min-w-[44px] min-h-[44px]" aria-label="Minha Conta">
+            <a href={SHOPIFY_ACCOUNT_URL} className="xl:hidden flex items-center justify-center w-10 h-10 min-w-[44px] min-h-[44px]" aria-label="Minha Conta">
               <User className="h-5 w-5" />
             </a>
 
@@ -300,7 +326,7 @@ export function Header() {
         </div>
 
         {/* Mobile search */}
-        <div className="md:hidden mt-2">
+        <div className="xl:hidden mt-2">
           <SearchPreview onSearch={handleSearch} />
         </div>
       </div>
@@ -308,14 +334,23 @@ export function Header() {
       {/* Navigation with Mega Menu */}
       <nav className="border-t bg-background relative" ref={megaMenuRef}>
         <div className="container-custom">
-          <div className="hidden md:flex items-center w-full">
+          <div className="hidden xl:flex items-center w-full">
             {/* All Categories - with delay */}
             <div
               className="relative flex-shrink-0"
               onMouseEnter={() => { allCategoriesDD.handleEnter(); prefetchCategoryPage(); }}
               onMouseLeave={allCategoriesDD.handleLeave}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) allCategoriesDD.close();
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  allCategoriesDD.close();
+                  event.currentTarget.querySelector('button')?.focus();
+                }
+              }}
             >
-              <button className="nav-link flex items-center gap-2 py-4 px-4 hover:bg-muted transition-colors">
+              <button type="button" aria-expanded={allCategoriesDD.open} aria-controls={allCategoriesDD.open ? 'header-category-links' : undefined} onClick={allCategoriesDD.activate} className="nav-link flex items-center gap-2 py-4 px-4 hover:bg-muted transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">
                 <Menu className="h-4 w-4" />
                 Todas Categorias
                 <ChevronDown className="h-3 w-3" />
@@ -328,6 +363,7 @@ export function Header() {
                   onMouseLeave={allCategoriesDD.handleLeave}
                 >
                   <div
+                    id="header-category-links"
                     className="bg-background border rounded-lg shadow-xl p-6 grid grid-cols-3 sm:grid-cols-4 gap-4 animate-fade-in"
                     style={{ width: 'min(900px, 90vw)', maxHeight: '70vh', overflowY: 'auto' }}
                     ref={(el) => {

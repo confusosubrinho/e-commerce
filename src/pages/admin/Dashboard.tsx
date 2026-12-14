@@ -111,7 +111,7 @@ export default function Dashboard() {
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center justify-between text-base">
+            <CardTitle className="admin-toolbar flex flex-wrap items-center justify-between text-base">
               <span className="flex items-center gap-2"><ImagePlus className="h-5 w-5" />Banners da home</span>
               <Button variant="ghost" size="sm" asChild><Link to="/admin/banners">Gerenciar</Link></Button>
             </CardTitle>
@@ -140,7 +140,7 @@ export default function Dashboard() {
         <div className="grid gap-4">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center justify-between text-base">
+              <CardTitle className="admin-toolbar flex flex-wrap items-center justify-between text-base">
                 <span className="flex items-center gap-2"><Megaphone className="h-5 w-5" />Barra de avisos</span>
                 <Button variant="ghost" size="sm" asChild><Link to="/admin/personalizacao?tab=header">Editar</Link></Button>
               </CardTitle>
@@ -159,7 +159,7 @@ export default function Dashboard() {
 
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center justify-between text-base">
+              <CardTitle className="admin-toolbar flex flex-wrap items-center justify-between text-base">
                 <span className="flex items-center gap-2"><Newspaper className="h-5 w-5" />Blog</span>
                 <Button variant="ghost" size="sm" asChild><Link to="/admin/blog">Abrir</Link></Button>
               </CardTitle>

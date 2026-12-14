@@ -122,12 +122,12 @@ export default function ThemeEditor() {
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <div className="flex items-center justify-between">
+      <div className="admin-toolbar flex flex-wrap items-center justify-between">
         <div>
           <h2 className="text-xl font-bold flex items-center gap-2"><Palette className="h-5 w-5" /> Tema Visual</h2>
           <p className="text-sm text-muted-foreground">Customize cores, fontes e estilo do seu site</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={handleReset}>
             <RotateCcw className="h-4 w-4 mr-1" /> Resetar
           </Button>
@@ -144,7 +144,7 @@ export default function ThemeEditor() {
           <CardDescription>A cor primária define botões, links e destaques do site</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
               <Label className="text-xs">Cor Primária</Label>
               <div className="flex gap-2 items-center mt-1">
@@ -219,7 +219,7 @@ export default function ThemeEditor() {
           </div>
 
           {/* Preview swatches */}
-          <div className="flex gap-2 mt-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
             <div className="flex-1 h-12 rounded-lg flex items-center justify-center text-sm font-medium text-white" style={{ backgroundColor: form.primary_color }}>
               Primária
             </div>

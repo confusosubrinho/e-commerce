@@ -48,7 +48,7 @@ export function MediaPickerDialog({ open, onSelect, onCancel }: MediaPickerDialo
         <p className="text-sm text-muted-foreground">
           Selecione uma imagem já enviada ao site (storage / galeria).
         </p>
-        <ScrollArea className="flex-1 min-h-[280px] rounded-md border">
+        <ScrollArea className="min-h-0 flex-1 h-[min(50dvh,24rem)] rounded-md border">
           {isLoading ? (
             <div className="flex items-center justify-center py-12 text-muted-foreground">
               Carregando...
@@ -59,7 +59,7 @@ export function MediaPickerDialog({ open, onSelect, onCancel }: MediaPickerDialo
               <p>Nenhuma imagem no banco. Envie pelo botão &quot;Subir do dispositivo&quot;.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 p-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2">
               {images.map((img) => (
                 <button
                   key={img.url}
